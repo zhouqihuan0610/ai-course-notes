@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="人工智能导论课程笔记：智能体、搜索、知识表示、概率推理、机器学习、深度学习与大语言模型。">
+  <meta name="description" content="两节 Codex 实践课：接入 DeepSeek API，以及用 Codex 制作课程笔记并发布到 GitHub Pages。">
   <meta name="theme-color" content="#0e7490">
-  <title>人工智能导论 · 课程笔记</title>
+  <title>AI 应用实践 · Codex 两课教程</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -15,24 +15,16 @@
     <a class="brand" href="#top" aria-label="返回首页">
       <span class="brand-mark">AI</span>
       <span>
-        <strong>人工智能导论</strong>
-        <small>课程笔记与复习手册</small>
+        <strong>AI 应用实践</strong>
+        <small>Codex 两课教程</small>
       </span>
     </a>
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">
       目录
     </button>
-    <nav id="site-nav" class="site-nav" aria-label="章节导航">
-      <a href="#workspace">写笔记</a>
-      <a href="#map">知识地图</a>
-      <a href="#agents">智能体</a>
-      <a href="#search">搜索</a>
-      <a href="#probability">概率</a>
-      <a href="#learning">学习</a>
-      <a href="#llm">大模型</a>
-      <a href="#deepseek">DeepSeek 入门</a>
-      <a href="#github-pages">GitHub 发布</a>
-      <a href="#review">复习</a>
+    <nav id="site-nav" class="site-nav" aria-label="课程导航">
+      <a href="#deepseek">接入 DeepSeek</a>
+      <a href="#github-pages">发布课程笔记</a>
     </nav>
   </header>
 
@@ -43,29 +35,29 @@
   <main id="main">
     <section id="top" class="hero">
       <div class="hero-copy">
-        <p class="eyebrow">COURSE NOTES · 2026</p>
-        <h1>从“会计算”到<br><span>会感知、推理与学习</span></h1>
+        <p class="eyebrow">AI PRACTICE · CODEX</p>
+        <h1>两节课，完成从<br><span>API 接入到网页发布</span></h1>
         <p class="hero-intro">
-          一份面向课程学习与期末复习的人工智能笔记。用一条主线串起智能体、
-          搜索、知识表示、概率推理、机器学习和现代大模型。
+          保留最实用的两条实践路线：先让 Codex 使用 DeepSeek 模型完成第一次对话，
+          再用 Codex 制作课程笔记并发布到 GitHub Pages。每一步都从电脑基础配置开始。
         </p>
         <div class="hero-actions">
-          <a class="button primary" href="#map">开始学习</a>
-          <a class="button secondary" href="notes/artificial-intelligence-course.md" download>下载 Markdown 笔记</a>
+          <a class="button primary" href="#deepseek">从第一课开始</a>
+          <a class="button secondary" href="notes/codex-practical-course.md" download>下载两课 Markdown</a>
         </div>
-        <dl class="hero-stats" aria-label="笔记概览">
-          <div><dt>10</dt><dd>核心模块</dd></div>
-          <div><dt>18</dt><dd>关键公式</dd></div>
-          <div><dt>24</dt><dd>自测问题</dd></div>
+        <dl class="hero-stats" aria-label="课程概览">
+          <div><dt>2</dt><dd>实践课程</dd></div>
+          <div><dt>2</dt><dd>完整项目</dd></div>
+          <div><dt>1</dt><dd>发布流程</dd></div>
         </dl>
       </div>
       <div class="hero-visual" aria-hidden="true">
-        <svg viewBox="0 0 460 460" role="img" aria-label="感知、搜索、学习与决策构成的人工智能闭环">
+        <svg viewBox="0 0 460 460" role="img" aria-label="DeepSeek API、Codex、课程笔记与 GitHub Pages">
           <defs>
             <radialGradient id="ring-fill">
               <stop offset="0" stop-color="#fffdf8" stop-opacity=".98"/>
-              <stop offset=".69" stop-color="#fffdf8" stop-opacity=".94"/>
-              <stop offset="1" stop-color="#dff3f2" stop-opacity=".45"/>
+              <stop offset=".7" stop-color="#fffdf8" stop-opacity=".94"/>
+              <stop offset="1" stop-color="#dff3f2" stop-opacity=".48"/>
             </radialGradient>
             <linearGradient id="core-fill" x1=".15" y1=".1" x2=".9" y2=".95">
               <stop offset="0" stop-color="#1594aa"/>
@@ -74,32 +66,23 @@
             <filter id="soft-shadow" x="-50%" y="-50%" width="200%" height="200%">
               <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#07566b" flood-opacity=".24"/>
             </filter>
-            <filter id="chip-shadow" x="-40%" y="-40%" width="180%" height="180%">
-              <feDropShadow dx="0" dy="7" stdDeviation="8" flood-color="#132a32" flood-opacity=".12"/>
-            </filter>
           </defs>
           <circle cx="230" cy="230" r="215" fill="url(#ring-fill)" stroke="#c7e2df"/>
-          <circle cx="230" cy="230" r="170" fill="none" stroke="#a7d5d2" stroke-dasharray="5 8"/>
-          <circle cx="230" cy="230" r="118" fill="none" stroke="#e6b3a5" stroke-opacity=".65"/>
-          <g fill="#dc6b4d">
-            <circle cx="230" cy="60" r="9"/>
-            <circle cx="399" cy="236" r="7"/>
-            <circle cx="229" cy="401" r="8"/>
-            <circle cx="61" cy="232" r="6"/>
-          </g>
-          <path d="M261 151c49 5 81 42 69 92-6 27-18 47-38 65-23 21-55 23-78 3-22-20-26-49-13-76 9-19 13-37 6-57-6-20 26-30 54-27Z" fill="url(#core-fill)" filter="url(#soft-shadow)"/>
-          <text x="230" y="265" fill="#fff" font-family="Georgia, serif" font-size="104" text-anchor="middle">π</text>
-          <g filter="url(#chip-shadow)">
-            <rect x="164" y="24" width="132" height="50" rx="25" fill="#fffdf8" stroke="#dce5e3"/>
-            <rect x="332" y="207" width="112" height="50" rx="25" fill="#fffdf8" stroke="#dce5e3"/>
-            <rect x="161" y="375" width="132" height="50" rx="25" fill="#fffdf8" stroke="#dce5e3"/>
-            <rect x="16" y="207" width="112" height="50" rx="25" fill="#fffdf8" stroke="#dce5e3"/>
+          <circle cx="230" cy="230" r="166" fill="none" stroke="#a7d5d2" stroke-dasharray="5 8"/>
+          <circle cx="230" cy="230" r="112" fill="url(#core-fill)" filter="url(#soft-shadow)"/>
+          <text x="230" y="218" fill="#fff" font-family="'Microsoft YaHei', sans-serif" font-size="48" font-weight="700" text-anchor="middle">Codex</text>
+          <text x="230" y="263" fill="#ccecea" font-family="'Microsoft YaHei', sans-serif" font-size="20" text-anchor="middle">实践闭环</text>
+          <g fill="#fffdf8" stroke="#dce5e3">
+            <rect x="155" y="28" width="150" height="54" rx="27"/>
+            <rect x="320" y="204" width="120" height="54" rx="27"/>
+            <rect x="155" y="376" width="150" height="54" rx="27"/>
+            <rect x="20" y="204" width="120" height="54" rx="27"/>
           </g>
           <g fill="#132a32" font-family="'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" text-anchor="middle">
-            <text x="230" y="56">感知</text>
-            <text x="388" y="239">搜索</text>
-            <text x="227" y="407">学习</text>
-            <text x="72" y="239">决策</text>
+            <text x="230" y="61">DeepSeek API</text>
+            <text x="380" y="237">课程笔记</text>
+            <text x="230" y="409">GitHub Pages</text>
+            <text x="80" y="237">发布上线</text>
           </g>
         </svg>
       </div>
@@ -107,621 +90,60 @@
 
     <div class="page-grid">
       <aside class="toc" aria-label="页内目录">
-        <p class="toc-title">笔记目录</p>
+        <p class="toc-title">两课目录</p>
         <ol>
-          <li><a href="#workspace">个人笔记</a></li>
-          <li><a href="#map">知识地图</a></li>
-          <li><a href="#foundations">基本概念</a></li>
-          <li><a href="#agents">智能体与环境</a></li>
-          <li><a href="#search">搜索与规划</a></li>
-          <li><a href="#games">博弈与约束</a></li>
-          <li><a href="#knowledge">知识与逻辑</a></li>
-          <li><a href="#probability">不确定性推理</a></li>
-          <li><a href="#learning">机器学习</a></li>
-          <li><a href="#deep-learning">深度学习</a></li>
-          <li><a href="#llm">自然语言与大模型</a></li>
-          <li><a href="#ethics">可信人工智能</a></li>
-          <li><a href="#deepseek">接入 DeepSeek</a></li>
+          <li><a href="#deepseek">接入 DeepSeek API</a></li>
           <li><a href="#github-pages">发布课程笔记</a></li>
-          <li><a href="#review">公式与复习</a></li>
         </ol>
+        <div class="callout insight">
+          <strong>建议顺序</strong>
+          <p>先完成第一课，确认 API 和 Codex 可以正常工作，再进入第二课制作并发布网页。</p>
+        </div>
       </aside>
 
       <article class="notes">
-        <section id="workspace" class="chapter notebook-workspace">
-          <div class="workspace-heading">
-            <div>
-              <p class="chapter-kicker">我的空间 · 随时记录</p>
-              <h2>个人笔记工作台</h2>
-              <p>
-                在这里记录课堂内容、概念卡片、例题和复习清单。你可以随时新增、编辑和整理，
-                保存后的内容会自动留在当前浏览器中。
-              </p>
-            </div>
-            <button id="new-note-button" class="button primary write-button" type="button">
-              ＋ 新建笔记
-            </button>
-          </div>
-
-          <div class="local-storage-note">
-            <span aria-hidden="true">●</span>
-            <p>
-              笔记保存在本机浏览器，不会自动同步到云端。建议定期使用“导出备份”，
-              更换设备时再通过“导入备份”恢复。
-            </p>
-          </div>
-
-          <div class="note-toolbar" aria-label="笔记筛选与工具">
-            <label class="search-field">
-              <span class="sr-only">搜索笔记</span>
-              <input id="note-search" type="search" placeholder="搜索标题、内容或标签…" autocomplete="off">
-            </label>
-            <label class="filter-field">
-              <span class="sr-only">按分类筛选</span>
-              <select id="note-filter">
-                <option value="全部">全部分类</option>
-                <option value="课堂笔记">课堂笔记</option>
-                <option value="概念卡片">概念卡片</option>
-                <option value="例题">例题</option>
-                <option value="复习清单">复习清单</option>
-                <option value="项目想法">项目想法</option>
-                <option value="其他">其他</option>
-              </select>
-            </label>
-            <div class="toolbar-actions">
-              <button id="export-notes-button" class="tool-button" type="button">导出 Markdown</button>
-              <button id="export-backup-button" class="tool-button" type="button">导出备份</button>
-              <button id="import-backup-button" class="tool-button" type="button">导入备份</button>
-              <input id="import-file" type="file" accept=".json,application/json" hidden>
-            </div>
-          </div>
-
-          <div class="note-summary">
-            <p id="note-count">还没有个人笔记</p>
-            <p id="note-status" class="note-status" role="status" aria-live="polite"></p>
-          </div>
-
-          <div id="note-empty-state" class="note-empty-state">
-            <div class="empty-symbol" aria-hidden="true">✎</div>
-            <h3>从第一条笔记开始</h3>
-            <p>记下今天课上的一个概念、一道例题，或者还没想明白的问题。</p>
-            <button id="empty-new-note-button" class="button secondary" type="button">新建一条笔记</button>
-          </div>
-
-          <div id="note-list" class="note-list" aria-live="polite"></div>
-        </section>
-
-        <section id="map" class="chapter overview">
-          <p class="chapter-kicker">00 · 总览</p>
-          <h2>一张图理解人工智能</h2>
-          <p>
-            人工智能不是单一算法，而是一组让机器在环境中获取信息、表示知识、做出判断并采取行动的方法。
-            课程中的经典方法与现代方法，可以放在同一个“感知—表示—推理—学习—行动”闭环里理解。
-          </p>
-          <div class="pipeline" aria-label="人工智能系统流程">
-            <div><b>01</b><strong>感知</strong><span>图像、文本、传感器</span></div>
-            <i aria-hidden="true">→</i>
-            <div><b>02</b><strong>表示</strong><span>状态、特征、概率</span></div>
-            <i aria-hidden="true">→</i>
-            <div><b>03</b><strong>推理</strong><span>搜索、逻辑、预测</span></div>
-            <i aria-hidden="true">→</i>
-            <div><b>04</b><strong>行动</strong><span>决策、控制、生成</span></div>
-          </div>
-          <div class="callout insight">
-            <strong>贯穿全课的问题</strong>
-            <p>给定环境信息和目标，如何选择一种可计算的方法，使智能体在有限时间、数据和算力下获得尽可能好的结果？</p>
-          </div>
-          <div class="concept-grid">
-            <div class="concept-card">
-              <span class="tag blue">经典 AI</span>
-              <h3>符号与搜索</h3>
-              <p>假设问题可以被清晰表示，通过搜索、逻辑和规划寻找解。</p>
-            </div>
-            <div class="concept-card">
-              <span class="tag coral">现代 AI</span>
-              <h3>数据与学习</h3>
-              <p>从样本中估计规律，以概率预测和神经网络完成感知与生成。</p>
-            </div>
-            <div class="concept-card">
-              <span class="tag green">交汇点</span>
-              <h3>表示 + 学习</h3>
-              <p>好的表示降低推断难度；大数据与强算力让表示本身也可以被学习。</p>
-            </div>
-          </div>
-        </section>
-
-        <section id="foundations" class="chapter">
-          <p class="chapter-kicker">01 · 基本概念</p>
-          <h2>人工智能、机器学习与深度学习</h2>
-          <div class="definition">
-            <p>
-              <strong>人工智能（AI）</strong>是研究如何构造能表现出智能行为的系统的学科。
-              <strong>机器学习（ML）</strong>是 AI 的一个分支，研究如何从数据中自动改进模型。
-              <strong>深度学习（DL）</strong>是机器学习的子领域，使用多层神经网络学习分层表示。
-            </p>
-          </div>
-          <div class="venn" aria-label="人工智能、机器学习与深度学习包含关系">
-            <div class="venn-ai"><b>人工智能</b><span>规则、规划、搜索、推理</span></div>
-            <div class="venn-ml"><b>机器学习</b><span>分类、回归、聚类</span></div>
-            <div class="venn-dl"><b>深度学习</b><span>大模型、视觉网络</span></div>
-          </div>
-          <h3>四类研究视角</h3>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>视角</th><th>关注点</th><th>典型代表</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>像人一样思考</td><td>认知过程、推理机制</td><td>认知建模</td></tr>
-                <tr><td>像人一样行动</td><td>行为是否与人类不可区分</td><td>图灵测试</td></tr>
-                <tr><td>理性思考</td><td>推理是否符合逻辑</td><td>逻辑学、概率论</td></tr>
-                <tr><td>理性行动</td><td>是否在环境中最大化目标</td><td>理性智能体</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="callout exam">
-            <strong>易混点</strong>
-            <p>“AI 等于深度学习”是错误的。AI 是总称，ML 是子集，DL 又是 ML 的子集；规则系统可以属于 AI，但不一定属于 ML。</p>
-          </div>
-        </section>
-
-        <section id="agents" class="chapter">
-          <p class="chapter-kicker">02 · 智能体</p>
-          <h2>感知环境，选择动作</h2>
-          <p>
-            智能体（agent）通过传感器感知环境，通过执行器作用于环境。
-            理性智能体在每个时刻选择能使<b>期望性能</b>最大的动作，但受先验知识、经验和计算能力限制。
-          </p>
-          <div class="formula-card">
-            <span class="formula-label">理性智能体</span>
-            <p class="formula">a<sup>*</sup> = arg max<sub>a</sub> E[U(outcome(a, e)) | percept, knowledge]</p>
-            <p>动作的好坏取决于其在环境中的结果，而不只看当前感知。</p>
-          </div>
-          <h3>PEAS 框架</h3>
-          <div class="peas">
-            <div><b>P</b><strong>Performance</strong><span>性能指标</span></div>
-            <div><b>E</b><strong>Environment</strong><span>环境</span></div>
-            <div><b>A</b><strong>Actuators</strong><span>执行器</span></div>
-            <div><b>S</b><strong>Sensors</strong><span>传感器</span></div>
-          </div>
-          <p class="example"><b>例：扫地机器人。</b>性能是清洁率与能耗；环境是家庭地面；执行器是轮子与吸尘器；传感器是摄像头、碰撞与电量传感器。</p>
-          <h3>环境性质决定算法选择</h3>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>属性</th><th>含义</th><th>设计影响</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>完全 / 部分可观测</td><td>能否看到完整状态</td><td>部分可观测需记忆或信念状态</td></tr>
-                <tr><td>确定性 / 随机性</td><td>动作结果是否确定</td><td>随机环境适合概率推理</td></tr>
-                <tr><td>静态 / 动态</td><td>环境是否在决策时变化</td><td>动态环境强调实时性</td></tr>
-                <tr><td>离散 / 连续</td><td>状态、时间、动作的取值形式</td><td>连续空间常需采样或梯度方法</td></tr>
-                <tr><td>单智能体 / 多智能体</td><td>是否有其他决策者</td><td>多智能体引入合作或竞争</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="memory-rule">
-            <span>记忆口诀</span>
-            <p>“感知给信息，知识做推断，决策选动作，反馈改策略。”</p>
-          </div>
-        </section>
-
-        <section id="search" class="chapter">
-          <p class="chapter-kicker">03 · 搜索与规划</p>
-          <h2>把问题看成状态空间</h2>
-          <p>
-            搜索问题通常由初始状态、动作、转移模型、目标测试和路径代价组成。
-            搜索树中的节点代表路径，不是环境状态本身；这一点在出现环路时尤其重要。
-          </p>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>算法</th><th>策略</th><th>完备性</th><th>最优性</th><th>时间复杂度</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>BFS</td><td>逐层扩展</td><td>是*</td><td>单位代价下是</td><td>O(b<sup>d</sup>)</td></tr>
-                <tr><td>DFS</td><td>深入到底</td><td>否（无限分支）</td><td>否</td><td>O(b<sup>m</sup>)</td></tr>
-                <tr><td>UCS</td><td>按 g(n) 最小</td><td>是*</td><td>是</td><td>取决于代价</td></tr>
-                <tr><td>Greedy</td><td>按 h(n) 最小</td><td>否</td><td>否</td><td>取决于启发式</td></tr>
-                <tr><td>A*</td><td>按 f(n)=g(n)+h(n)</td><td>是*</td><td>h 可容许时是</td><td>取决于启发式</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="fine-print">* 假设分支因子有限、代价为正，且存在可达目标。</p>
-          <div class="formula-card">
-            <span class="formula-label">A* 评价函数</span>
-            <p class="formula">f(n) = g(n) + h(n)</p>
-            <p><b>g(n)</b>：从起点到 n 的实际代价；<b>h(n)</b>：从 n 到目标的估计代价。</p>
-          </div>
-          <div class="two-column">
-            <div class="mini-card">
-              <h3>可容许 heuristic</h3>
-              <p>对所有节点都有 h(n) ≤ h*(n)，即从不高估真实剩余代价。树搜索 A* 可保证最优。</p>
-            </div>
-            <div class="mini-card">
-              <h3>一致 heuristic</h3>
-              <p>对每条边 (n,n′) 有 h(n) ≤ c(n,n′) + h(n′)。一致性更强，可避免重复扩展节点。</p>
-            </div>
-          </div>
-          <div class="worked-example">
-            <p class="worked-label">例题：为什么 A* 展开目标即可停止？</p>
-            <p>若 h 可容许，则目标节点的 f 值等于真实路径代价。任何未展开节点的 f 值都是完成该路径后总代价的下界，因此不可能找到更便宜的解。</p>
-          </div>
-          <h3>局部搜索与优化</h3>
-          <p>
-            当目标是找到“足够好的状态”而不是一条路径时，可使用爬山法、模拟退火或遗传算法。
-            它们通常占用很少内存，但不保证最优，且可能陷入局部最优。
-          </p>
-        </section>
-
-        <section id="games" class="chapter">
-          <p class="chapter-kicker">04 · 博弈与约束</p>
-          <h2>在对手与环境规则下决策</h2>
-          <p>
-            两人零和博弈可写成最小最大搜索：我方最大化效用，对手最小化效用。
-            α-β 剪枝不改变结果，却能跳过不可能影响根节点决策的分支。
-          </p>
-          <div class="formula-card">
-            <span class="formula-label">Minimax 递推</span>
-            <p class="formula">V(s) = max<sub>a</sub> V(child(s,a)) &nbsp;或&nbsp; V(s) = min<sub>a</sub> V(child(s,a))</p>
-            <p>在概率环境或随机博弈中，将 max/min 对应层替换为期望值。</p>
-          </div>
-          <div class="algorithm">
-            <p class="algorithm-title">α-β 搜索的剪枝直觉</p>
-            <ol>
-              <li>α 是 MAX 当前能保证的最好下界。</li>
-              <li>β 是 MIN 当前能保证的最好上界。</li>
-              <li>一旦 α ≥ β，该分支不会影响祖先选择，可以立即剪掉。</li>
-            </ol>
-          </div>
-          <h3>约束满足问题（CSP）</h3>
-          <p>
-            CSP 由变量、值域和约束组成。回溯搜索的思想是“尽早检查约束”：
-            每次选择变量与值后，立即删除与约束冲突的候选。
-          </p>
-          <div class="concept-grid compact">
-            <div class="concept-card"><h3>MRV</h3><p>优先选择剩余合法值最少的变量。</p></div>
-            <div class="concept-card"><h3>度启发式</h3><p>优先选择约束最多、影响最大的变量。</p></div>
-            <div class="concept-card"><h3>前向检查</h3><p>赋值后提前删去邻居不再合法的取值。</p></div>
-          </div>
-          <div class="callout exam">
-            <strong>考试提示</strong>
-            <p>莫把“剪枝”理解为“近似”。α-β 剪枝与 Minimax 在理想条件下给出完全相同的结果；剪掉的只是已证明无关的分支。</p>
-          </div>
-        </section>
-
-        <section id="knowledge" class="chapter">
-          <p class="chapter-kicker">05 · 知识与逻辑</p>
-          <h2>让机器显式地知道什么</h2>
-          <p>
-            知识表示把现实世界中的对象、关系与规则转换成机器可处理的结构。
-            逻辑的优点是可解释、可验证；代价是需要人工建模，且难以覆盖开放世界。
-          </p>
-          <div class="logic-stack">
-            <div><span>命题逻辑</span><p>以完整命题为最小单位：P → Q</p></div>
-            <div><span>一阶逻辑</span><p>加入对象、谓词与量词：∀x Student(x) → Learn(x)</p></div>
-            <div><span>知识图谱</span><p>以实体和关系构成三元组：(北京, 位于, 中国)</p></div>
-          </div>
-          <h3>常用等价式</h3>
-          <div class="cheats">
-            <code>P → Q ≡ ¬P ∨ Q</code>
-            <code>¬(P ∧ Q) ≡ ¬P ∨ ¬Q</code>
-            <code>P ↔ Q ≡ (P → Q) ∧ (Q → P)</code>
-            <code>∀x P(x) ≡ ¬∃x ¬P(x)</code>
-          </div>
-          <h3>前向与反向推理</h3>
-          <div class="two-column">
-            <div class="mini-card">
-              <h3>前向推理</h3>
-              <p>从已知事实出发，反复触发规则，直到得到目标或无法继续。适合数据驱动场景。</p>
-            </div>
-            <div class="mini-card">
-              <h3>反向推理</h3>
-              <p>从目标出发寻找能推出它的规则，再递归证明前提。适合目标明确的问题。</p>
-            </div>
-          </div>
-          <p class="example"><b>例子：</b>已知“所有选修 AI 的学生都要完成项目”“小明选修 AI”，可推出“小明要完成项目”。前向推理先触发规则，反向推理先检查目标。</p>
-        </section>
-
-        <section id="probability" class="chapter">
-          <p class="chapter-kicker">06 · 不确定性</p>
-          <h2>用概率表达“不知道”</h2>
-          <p>
-            现实环境往往部分可观测、带噪声或信息不完整。概率方法不追求绝对真假，而是维护每个假设的置信度，
-            在新证据到来时更新。
-          </p>
-          <div class="formula-grid">
-            <div class="formula-card">
-              <span class="formula-label">条件概率</span>
-              <p class="formula">P(A|B) = P(A,B) / P(B)</p>
-              <p>当 P(B) &gt; 0 时成立。</p>
-            </div>
-            <div class="formula-card">
-              <span class="formula-label">贝叶斯公式</span>
-              <p class="formula">P(H|E) = P(E|H)P(H) / P(E)</p>
-              <p>后验概率正比于似然乘以先验。</p>
-            </div>
-            <div class="formula-card">
-              <span class="formula-label">全概率公式</span>
-              <p class="formula">P(E) = Σ<sub>h</sub> P(E|H=h)P(H=h)</p>
-              <p>适用于假设 H 构成互斥且完备的事件集。</p>
-            </div>
-            <div class="formula-card">
-              <span class="formula-label">条件独立</span>
-              <p class="formula">P(A,B|C) = P(A|C)P(B|C)</p>
-              <p>给定 C 后，A 与 B 不再提供额外信息。</p>
-            </div>
-          </div>
-          <div class="worked-example">
-            <p class="worked-label">例题：疾病检测</p>
-            <p>
-              疾病患病率 P(D)=1%，检测灵敏度 P(+|D)=99%，假阳性率 P(+|¬D)=5%。
-              那么阳性后的患病概率为：
-            </p>
-            <p class="formula small">P(D|+) = 0.99×0.01 / (0.99×0.01 + 0.05×0.99) ≈ 16.7%</p>
-            <p><b>直觉：</b>即使检测很准，低先验也会让大量健康者产生假阳性。因此不能把 P(+|D) 与 P(D|+) 混为一谈。</p>
-          </div>
-          <h3>贝叶斯网络</h3>
-          <p>
-            贝叶斯网络是有向无环图：节点表示随机变量，边表示直接依赖。
-            每个节点的条件概率只依赖其父节点，因此联合分布可分解为
-          </p>
-          <div class="formula-card">
-            <p class="formula">P(X<sub>1</sub>,…,X<sub>n</sub>) = Π<sub>i</sub> P(X<sub>i</sub> | Parents(X<sub>i</sub>))</p>
-          </div>
-          <p>
-            这种分解既压缩了参数量，也支持在部分证据下进行推断。
-            精确推断在网络复杂时可能很困难，实践中常用变量消除、采样或变分方法。
-          </p>
-        </section>
-
-        <section id="learning" class="chapter">
-          <p class="chapter-kicker">07 · 机器学习</p>
-          <h2>从经验中改进性能</h2>
-          <p>
-            学习问题的核心不是“记住训练集”，而是在未见数据上表现良好，也就是获得泛化能力。
-            数据通常分为训练集、验证集和测试集，测试集应只在最终评估时使用。
-          </p>
-          <div class="learning-types">
-            <div>
-              <span class="tag blue">监督学习</span>
-              <h3>有标签</h3>
-              <p>分类预测离散类别，回归预测连续值。</p>
-            </div>
-            <div>
-              <span class="tag green">无监督学习</span>
-              <h3>无标签</h3>
-              <p>发现聚类、低维结构或异常模式。</p>
-            </div>
-            <div>
-              <span class="tag coral">强化学习</span>
-              <h3>延迟奖励</h3>
-              <p>通过与环境交互学习长期最优策略。</p>
-            </div>
-          </div>
-          <h3>经验风险与损失函数</h3>
-          <p>模型训练通常最小化训练样本上的平均损失：</p>
-          <div class="formula-card">
-            <p class="formula">L(θ) = (1/N) Σ<sub>i=1</sub><sup>N</sup> ℓ(f<sub>θ</sub>(x<sub>i</sub>), y<sub>i</sub>)</p>
-            <p>但真正关心的是未知数据分布上的期望损失。正则化用于抑制过度复杂的模型。</p>
-          </div>
-          <div class="formula-grid">
-            <div class="formula-card">
-              <span class="formula-label">均方误差</span>
-              <p class="formula">MSE = (1/N) Σ(y<sub>i</sub> − ŷ<sub>i</sub>)²</p>
-            </div>
-            <div class="formula-card">
-              <span class="formula-label">交叉熵</span>
-              <p class="formula">CE = −Σ<sub>k</sub> y<sub>k</sub> log ŷ<sub>k</sub></p>
-            </div>
-            <div class="formula-card">
-              <span class="formula-label">L2 正则</span>
-              <p class="formula">L<sub>reg</sub> = L + λ‖θ‖²</p>
-            </div>
-            <div class="formula-card">
-              <span class="formula-label">梯度下降</span>
-              <p class="formula">θ ← θ − η∇<sub>θ</sub>L(θ)</p>
-            </div>
-          </div>
-          <h3>偏差—方差权衡</h3>
-          <div class="bias-variance">
-            <div>
-              <b>欠拟合</b>
-              <p>训练误差和验证误差都高。模型太简单或特征不足。</p>
-              <span>解决：增加模型能力、特征或训练时间。</span>
-            </div>
-            <div class="balance-line"><span>最佳复杂度</span></div>
-            <div>
-              <b>过拟合</b>
-              <p>训练误差很低，但验证误差高。模型记住了训练集的噪声。</p>
-              <span>解决：正则化、早停、数据增强、更多数据。</span>
-            </div>
-          </div>
-          <h3>分类评价指标</h3>
-          <div class="formula-grid">
-            <div class="formula-card">
-              <span class="formula-label">精确率</span>
-              <p class="formula">Precision = TP / (TP + FP)</p>
-              <p>预测为正的样本里，有多少真的为正。</p>
-            </div>
-            <div class="formula-card">
-              <span class="formula-label">召回率</span>
-              <p class="formula">Recall = TP / (TP + FN)</p>
-              <p>真正的正样本里，有多少被找出来。</p>
-            </div>
-            <div class="formula-card">
-              <span class="formula-label">F1</span>
-              <p class="formula">F1 = 2PR / (P + R)</p>
-              <p>精确率与召回率的调和平均。</p>
-            </div>
-          </div>
-          <div class="callout exam">
-            <strong>为何不使用准确率？</strong>
-            <p>在类别极不平衡时，全部预测为多数类也可能有很高准确率。例如 99% 样本为负类，全猜负类准确率就是 99%，却没有识别能力。</p>
-          </div>
-        </section>
-
-        <section id="deep-learning" class="chapter">
-          <p class="chapter-kicker">08 · 深度学习</p>
-          <h2>用多层网络学习表示</h2>
-          <p>
-            人工神经元先做线性组合，再经过非线性激活函数。堆叠多层后，网络可以从前到后学习从低层模式到高层语义的表示。
-          </p>
-          <div class="neural-net" aria-label="神经网络示意图">
-            <div class="layer">
-              <span></span><span></span><span></span><small>输入</small>
-            </div>
-            <div class="layer">
-              <span></span><span></span><span></span><span></span><small>隐藏层</small>
-            </div>
-            <div class="layer">
-              <span></span><span></span><span></span><small>输出</small>
-            </div>
-          </div>
-          <div class="formula-card">
-            <span class="formula-label">单层前向计算</span>
-            <p class="formula">z = Wx + b &nbsp;&nbsp; a = σ(z)</p>
-            <p>没有非线性激活时，多层线性变换仍等价于单层线性变换。</p>
-          </div>
-          <h3>反向传播</h3>
-          <p>
-            反向传播利用链式法则计算损失对每个参数的梯度。一次前向传播得到预测和损失，
-            一次反向传播得到梯度，优化器再更新参数。
-          </p>
-          <div class="formula-card">
-            <span class="formula-label">链式法则</span>
-            <p class="formula">∂L/∂w = (∂L/∂a) · (∂a/∂z) · (∂z/∂w)</p>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>问题</th><th>常见原因</th><th>常用处理</th></tr></thead>
-              <tbody>
-                <tr><td>梯度消失</td><td>深层连乘让梯度趋近 0</td><td>ReLU、残差连接、归一化</td></tr>
-                <tr><td>梯度爆炸</td><td>梯度逐层放大</td><td>梯度裁剪、合理初始化</td></tr>
-                <tr><td>训练过快过拟合</td><td>模型容量相对数据过大</td><td>Dropout、数据增强、早停</td></tr>
-                <tr><td>内部协变量偏移</td><td>各层输入分布随训练变化</td><td>BatchNorm / LayerNorm</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <h3>CNN 与 Transformer</h3>
-          <div class="two-column">
-            <div class="mini-card">
-              <h3>卷积神经网络 CNN</h3>
-              <p>利用局部连接、权重共享和池化处理网格数据。卷积核在不同位置共享参数，大幅减少参数量并保留空间结构。</p>
-            </div>
-            <div class="mini-card">
-              <h3>Transformer</h3>
-              <p>使用自注意力让序列中任意位置直接交换信息。位置编码补充顺序信息，多头注意力从不同子空间建模关系。</p>
-            </div>
-          </div>
-          <div class="formula-card">
-            <span class="formula-label">缩放点积注意力</span>
-            <p class="formula">Attention(Q,K,V) = softmax(QKᵀ / √d<sub>k</sub>) V</p>
-            <p>Q/K 决定“关注哪里”，V 提供被聚合的信息；缩放避免点积数值过大导致 softmax 饱和。</p>
-          </div>
-        </section>
-
-        <section id="llm" class="chapter">
-          <p class="chapter-kicker">09 · 自然语言与大模型</p>
-          <h2>预测下一个 token，为什么能对话？</h2>
-          <p>
-            语言模型学习文本序列的概率分布。自回归模型根据前文预测下一个 token：
-          </p>
-          <div class="formula-card">
-            <p class="formula">P(x<sub>1</sub>,…,x<sub>T</sub>) = Π<sub>t=1</sub><sup>T</sup> P(x<sub>t</sub> | x<sub>&lt;t</sub>)</p>
-            <p>当模型、数据和规模足够大时，下一 token 预测会促使模型学习语法、事实关联、推理模式与任务格式。</p>
-          </div>
-          <h3>从预训练到对齐</h3>
-          <div class="timeline">
-            <div><span>1</span><b>预训练</b><p>在海量文本上学习语言与世界知识。</p></div>
-            <div><span>2</span><b>指令微调</b><p>学习理解并遵循任务指令。</p></div>
-            <div><span>3</span><b>偏好对齐</b><p>让回答更有帮助、真实、安全。</p></div>
-            <div><span>4</span><b>推理部署</b><p>结合工具、检索和约束完成实际任务。</p></div>
-          </div>
-          <h3>提示词的有效组成</h3>
-          <div class="prompt-anatomy">
-            <div><small>角色与目标</small><p>明确要完成什么，以及成功的标准。</p></div>
-            <div><small>上下文</small><p>提供必要事实、受众、约束与参考材料。</p></div>
-            <div><small>输出格式</small><p>规定结构、长度、语言和验收方式。</p></div>
-            <div><small>示例与检查</small><p>用少量示例说明边界，并要求自查。</p></div>
-          </div>
-          <div class="callout insight">
-            <strong>重要边界</strong>
-            <p>大模型流畅不等于事实正确。模型可能“幻觉”不存在的文献、数据或引用；高风险领域必须检索证据、核对来源并保留人工复核。</p>
-          </div>
-          <h3>RAG：检索增强生成</h3>
-          <ol class="steps">
-            <li>把可信资料切块并转换为向量索引。</li>
-            <li>根据问题检索最相关的文本片段。</li>
-            <li>将片段与问题一起放入上下文，让模型基于证据回答。</li>
-            <li>输出引用并评估答案是否被证据支持。</li>
-          </ol>
-        </section>
-
-        <section id="ethics" class="chapter">
-          <p class="chapter-kicker">10 · 可信人工智能</p>
-          <h2>系统有效，还应当可靠且公平</h2>
-          <p>
-            AI 系统的风险来自数据、模型、部署环境和人的使用方式。
-            可信 AI 不是训练结束后的附加检查，而应贯穿需求、数据、训练、评估与上线后的监控。
-          </p>
-          <div class="risk-grid">
-            <div><b>公平性</b><p>不同群体是否承受系统性不利影响？评估指标是否覆盖少数群体？</p></div>
-            <div><b>稳健性</b><p>输入扰动、分布变化或恶意攻击下，模型是否仍可靠？</p></div>
-            <div><b>隐私</b><p>训练与推理是否最小化个人信息，模型是否会泄露敏感数据？</p></div>
-            <div><b>可解释性</b><p>受影响者能否理解决定依据，开发者能否发现错误原因？</p></div>
-            <div><b>安全性</b><p>系统是否可被越权使用、诱导或攻击，是否设置了有效边界？</p></div>
-            <div><b>问责性</b><p>出现损害时谁负责，是否有日志、申诉与纠正机制？</p></div>
-          </div>
-          <div class="callout exam">
-            <strong>一句总结</strong>
-            <p>模型性能指标只回答“平均效果如何”，可信性还要求我们追问“对谁有效、何时失效、失败后怎么办”。</p>
-          </div>
-        </section>
-
         <section id="deepseek" class="chapter tutorial-chapter">
           <p class="chapter-kicker">实践课 01 · DeepSeek API × Codex</p>
           <h2>从零配置，收到第一句“你好”</h2>
           <p>
-            这一课的目标是完成一次真实的最小验证：在电脑上配置 DeepSeek API Key，
-            让 Codex 使用 DeepSeek 模型，然后发送“你好”并收到回复。
+            本课完成后，Codex 会通过 DeepSeek API 回答消息。学习重点是正确区分
+            <strong>API Key</strong>、<strong>环境变量</strong>和<strong>Codex 配置文件</strong>。
           </p>
           <div class="callout exam">
             <strong>隐私提醒</strong>
             <p>API Key 相当于账号密码。不要把 Key 发到聊天群、截图、课程仓库或公开网页；本教程只使用环境变量名 <code>DEEPSEEK_API_KEY</code>，配置文件中不出现真实 Key。</p>
           </div>
 
-          <h3>1. 准备电脑环境</h3>
+          <h3>第 1 步：准备电脑和 Codex</h3>
           <ol class="steps">
-            <li>准备一台可以正常上网的 Windows、macOS 或 Linux 电脑。</li>
-            <li>安装并登录 Codex。Windows 用户可以打开 PowerShell，输入下面的命令检查是否已经安装。</li>
-            <li>如果提示找不到命令，请访问 Codex 官方安装页面，按当前系统说明完成安装，然后重新打开终端再检查。</li>
-            <li>保持网络稳定。第一次安装、登录和调用 API 都需要联网。</li>
+            <li>准备一台可以正常联网的 Windows、macOS 或 Linux 电脑。</li>
+            <li>安装并登录 Codex。Windows 用户打开 PowerShell，先检查是否已经安装。</li>
+            <li>如果提示找不到命令，请到 Codex 官方页面安装，然后重新打开终端。</li>
           </ol>
           <pre class="tutorial-code"><code>codex --version</code></pre>
+          <p>能够显示版本号，说明 Codex 已经安装。接下来创建学习目录：</p>
+          <pre class="tutorial-code"><code>mkdir C:\ai-practice
+cd C:\ai-practice</code></pre>
 
-          <h3>2. 创建 DeepSeek API Key</h3>
+          <h3>第 2 步：创建 DeepSeek API Key</h3>
           <ol class="steps">
             <li>打开 <a href="https://platform.deepseek.com/" target="_blank" rel="noopener noreferrer">DeepSeek 开放平台</a>并登录。</li>
-            <li>进入 <strong>API Keys</strong> 页面，创建一个新的 API Key。</li>
-            <li>给 Key 起一个容易辨认的名字，例如 <code>codex-learning</code>。</li>
-            <li>按页面提示复制 Key。它通常只完整显示一次，请立刻保存到密码管理器。</li>
-            <li>确认账户中有可用余额，并设置合理的充值或用量上限。</li>
+            <li>进入 <strong>API Keys</strong> 页面，新建一个 Key，例如命名为 <code>codex-learning</code>。</li>
+            <li>复制生成的 Key，立即保存到密码管理器。Key 通常只完整显示一次。</li>
+            <li>确认账户有可用余额，并设置合理的充值或消费上限。</li>
           </ol>
-          <p>不要使用“测试 Key”或别人的 Key。如果 Key 曾经出现在公开仓库、截图或聊天记录中，应立即删除旧 Key 并创建新 Key。</p>
 
-          <h3>3. Windows：保存为用户环境变量</h3>
-          <p>打开 PowerShell，把占位符替换成你的真实 Key 后执行。命令执行区可能显示命令，但不要把执行结果或 Key 内容截图公开。</p>
+          <h3>第 3 步：保存为 Windows 环境变量</h3>
+          <p>把下面的占位符替换成你的 Key 后执行。不要在公开聊天、截图或视频中展示执行内容。</p>
           <pre class="tutorial-code"><code>[Environment]::SetEnvironmentVariable("DEEPSEEK_API_KEY", "你的DeepSeek_API_Key", "User")</code></pre>
-          <p>关闭所有 PowerShell 和 Codex 窗口，再重新打开 PowerShell。只检查变量是否存在，不要打印变量内容：</p>
+          <p>关闭所有 PowerShell 和 Codex 窗口，再重新打开 PowerShell。只检查变量是否存在：</p>
           <pre class="tutorial-code"><code>if ($env:DEEPSEEK_API_KEY) { "DeepSeek Key 已加载" } else { "未找到 Key" }</code></pre>
-          <p>看到“DeepSeek Key 已加载”后再继续。macOS/Linux 用户可用下面的命令在当前终端临时设置：</p>
+          <p>macOS/Linux 可以在当前终端临时设置：</p>
           <pre class="tutorial-code"><code>export DEEPSEEK_API_KEY="你的DeepSeek_API_Key"</code></pre>
 
-          <h3>4. 修改 Codex 配置</h3>
-          <p>找到 Codex 配置文件。Windows 通常位于以下位置，macOS/Linux 通常位于 <code>~/.codex/config.toml</code>：</p>
-          <pre class="tutorial-code"><code>C:\Users\[你的Windows用户名]\.codex\config.toml</code></pre>
-          <p>用文本编辑器打开文件；如果不存在可以新建。保留已有的其他配置，只加入下面的内容：</p>
+          <h3>第 4 步：配置 Codex 使用 DeepSeek</h3>
+          <p>Windows 的 Codex 配置通常位于 <code>C:\Users\[你的用户名]\.codex\config.toml</code>；macOS/Linux 通常位于 <code>~/.codex/config.toml</code>。</p>
+          <p>用文本编辑器打开配置文件。保留已有内容，加入下面的设置：</p>
           <pre class="tutorial-code"><code>model = "deepseek-flash"
 model_provider = "deepseek"
 model_reasoning_effort = "high"
@@ -733,86 +155,73 @@ env_key = "DEEPSEEK_API_KEY"
 wire_api = "responses"
 requires_openai_auth = false</code></pre>
           <div class="tutorial-fields">
-            <div><b>model</b><p>选择 DeepSeek 模型，本教程使用 <code>deepseek-flash</code>。</p></div>
-            <div><b>model_provider</b><p>选择下面定义的 <code>deepseek</code> 提供商。</p></div>
+            <div><b>model</b><p>本教程使用的 DeepSeek 模型名。</p></div>
+            <div><b>model_provider</b><p>选择下面定义的 DeepSeek 提供商。</p></div>
+            <div><b>env_key</b><p>从环境变量读取 Key，避免把密钥写进配置。</p></div>
             <div><b>base_url</b><p>DeepSeek 的 OpenAI 兼容接口地址。</p></div>
-            <div><b>env_key</b><p>让 Codex 从 <code>DEEPSEEK_API_KEY</code> 读取 Key。</p></div>
             <div><b>wire_api</b><p>使用 DeepSeek 支持的 Responses 接口格式。</p></div>
-            <div><b>requires_openai_auth</b><p>避免把 DeepSeek 请求交给 OpenAI 登录流程。</p></div>
+            <div><b>requires_openai_auth</b><p>避免请求被转入 OpenAI 登录流程。</p></div>
           </div>
-          <p>保存后关闭编辑器。配置文件中只应出现变量名 <code>DEEPSEEK_API_KEY</code>，不能出现以 <code>sk-</code> 开头的真实 Key。</p>
+          <p>保存后检查配置文件中只有 <code>DEEPSEEK_API_KEY</code> 这个变量名，没有以 <code>sk-</code> 开头的真实 Key。</p>
 
-          <h3>5. 发送“你好”并验收</h3>
-          <ol class="steps">
-            <li>重新打开 PowerShell。</li>
-            <li>进入一个普通学习目录。</li>
-            <li>运行测试命令，等待 Codex 回复。</li>
-            <li>看到类似“你好！有什么可以帮你？”的回复，就说明 DeepSeek 已接入成功。</li>
-          </ol>
-          <pre class="tutorial-code"><code>mkdir C:\ai-practice
-cd C:\ai-practice
-codex -m deepseek-flash "你好"</code></pre>
+          <h3>第 5 步：发送“你好”并验收</h3>
+          <p>重新打开 PowerShell，运行：</p>
+          <pre class="tutorial-code"><code>codex -m deepseek-flash "你好"</code></pre>
           <div class="callout insight">
-            <strong>完成标准</strong>
-            <p>环境变量已加载；配置使用 <code>env_key</code>；Codex 选择了 <code>deepseek</code> 提供商；输入“你好”后收到正常中文回复。</p>
+            <strong>验收标准</strong>
+            <p>终端显示来自 AI 的正常中文回复，例如“你好！有什么可以帮你？”。这说明环境变量、API Key、模型名、接口地址和 Codex 配置都已经生效。</p>
           </div>
 
-          <h3>6. 常见问题</h3>
+          <h3>第 6 步：常见问题</h3>
           <div class="risk-grid">
-            <div><b>找不到 Key / 鉴权失败</b><p>环境变量是否在<strong>新开的终端</strong>中生效；Key 是否有多余空格。</p></div>
-            <div><b>401 或 403</b><p>Key 是否有效、是否被删除、账户是否有可用余额。</p></div>
-            <div><b>404</b><p><code>base_url</code>、模型名和 <code>wire_api</code> 是否与示例一致。</p></div>
-            <div><b>仍要求 OpenAI 登录</b><p>确认 <code>model_provider</code> 与 <code>requires_openai_auth</code> 已正确保存。</p></div>
-            <div><b>连接超时</b><p>检查网络、代理或防火墙能否访问 <code>api.deepseek.com</code>。</p></div>
-            <div><b>回答中途停止</b><p>检查余额、速率限制和网络；报错截图前先遮住敏感内容。</p></div>
+            <div><b>找不到 Key</b><p>重新打开终端后再试，并确认环境变量名没有拼错。</p></div>
+            <div><b>401 或 403</b><p>Key 无效、已删除或账户没有可用余额。</p></div>
+            <div><b>404</b><p>检查模型名、<code>base_url</code> 和 <code>wire_api</code>。</p></div>
+            <div><b>仍要求 OpenAI 登录</b><p>确认已选择 <code>deepseek</code> 提供商，并设置 <code>requires_openai_auth = false</code>。</p></div>
+            <div><b>连接超时</b><p>检查网络、代理或防火墙是否允许访问 <code>api.deepseek.com</code>。</p></div>
+            <div><b>需要更多诊断</b><p>运行 <code>codex doctor --network-only</code>，公开报错前先隐藏敏感内容。</p></div>
           </div>
-          <p>还可以运行 Codex 网络诊断，并根据结果逐项处理：</p>
-          <pre class="tutorial-code"><code>codex doctor --network-only</code></pre>
         </section>
 
         <section id="github-pages" class="chapter tutorial-chapter">
           <p class="chapter-kicker">实践课 02 · Codex × GitHub Pages</p>
           <h2>从空文件夹到公开课程笔记</h2>
           <p>
-            这一课从零完成三个结果：创建 GitHub 账号、用 Codex 生成一份课程笔记网页，
-            再把网页发布到 GitHub Pages。
+            本课从注册 GitHub 开始，用 Codex 生成课程笔记网页，再通过 Git 推送到仓库并发布。
+            完成后会得到一个可以在手机和电脑上访问的公开网址。
           </p>
           <div class="callout exam">
-            <strong>隐私提醒</strong>
-            <p>公开仓库中的内容任何人都能看到。提交前检查是否包含 API Key、真实姓名、邮箱、学号、电脑路径、私人截图或未授权的课程资料。</p>
+            <strong>公开前先检查隐私</strong>
+            <p>公开仓库中的文件任何人可见。不要提交 API Key、密码、真实邮箱、学号、本机绝对路径、私人截图或未经允许的课程资料。</p>
           </div>
 
-          <h3>1. 创建 GitHub 账号</h3>
+          <h3>第 1 步：创建 GitHub 账号</h3>
           <ol class="steps">
             <li>打开 <a href="https://github.com/signup" target="_blank" rel="noopener noreferrer">GitHub 注册页面</a>。</li>
-            <li>填写邮箱、密码和用户名。用户名会出现在公开主页和网址中，不要使用敏感个人信息。</li>
-            <li>按邮件提示完成验证。</li>
-            <li>登录后，在账号设置中开启双重验证（2FA）。</li>
-            <li>如果希望隐藏真实邮箱，在 GitHub 邮箱设置中使用 GitHub 提供的 <code>noreply</code> 地址配置提交信息。</li>
+            <li>填写邮箱、密码和用户名，并完成邮件验证。</li>
+            <li>登录后在设置中开启双重验证，保护账号安全。</li>
+            <li>如果不想公开真实邮箱，可以使用 GitHub 提供的 <code>noreply</code> 邮箱。</li>
           </ol>
 
-          <h3>2. 安装 Git 并完成基础配置</h3>
-          <p>从 <a href="https://git-scm.com/downloads" target="_blank" rel="noopener noreferrer">Git 官方下载页面</a>安装 Git，然后重新打开 PowerShell并检查：</p>
+          <h3>第 2 步：安装并配置 Git</h3>
+          <p>从 <a href="https://git-scm.com/downloads" target="_blank" rel="noopener noreferrer">Git 官方下载页面</a>安装 Git，然后重新打开 PowerShell：</p>
           <pre class="tutorial-code"><code>git --version</code></pre>
-          <p>设置提交者名称和邮箱，两项都替换为你自己的信息：</p>
+          <p>设置提交者名称和邮箱，两项都替换成你自己的信息：</p>
           <pre class="tutorial-code"><code>git config --global user.name "你的名称"
-git config --global user.email "你的GitHub邮箱或noreply邮箱"</code></pre>
-          <p>确认写入成功：</p>
-          <pre class="tutorial-code"><code>git config --global --list</code></pre>
-          <p>优先使用 GitHub Desktop、编辑器的 GitHub 登录或 Git Credential Manager 保存凭据，不要把账号密码直接写进远程仓库网址。</p>
+git config --global user.email "你的GitHub邮箱或noreply邮箱"
+git config --global --list</code></pre>
 
-          <h3>3. 在 GitHub 创建课程仓库</h3>
+          <h3>第 3 步：创建 GitHub 仓库</h3>
           <ol class="steps">
             <li>登录 GitHub，点击右上角 <strong>+</strong>，选择 <strong>New repository</strong>。</li>
             <li>仓库名填写 <code>ai-course-notes</code>。</li>
-            <li>选择 <strong>Public</strong>，这样免费账号也可以直接使用 GitHub Pages。</li>
-            <li>可以勾选 <strong>Add a README file</strong>。</li>
-            <li>点击 <strong>Create repository</strong>，并记下新仓库地址。</li>
+            <li>选择 <strong>Public</strong>，免费账号也可以直接使用 GitHub Pages。</li>
+            <li>可以勾选 <strong>Add a README file</strong>，然后点击 <strong>Create repository</strong>。</li>
           </ol>
           <pre class="tutorial-code"><code>https://github.com/[你的用户名]/ai-course-notes.git</code></pre>
 
-          <h3>4. 让 Codex 制作课程笔记</h3>
-          <p>在电脑上建立课程目录，例如 <code>C:\ai-course-notes</code>，用 Codex 打开这个目录，然后发送下面的提示词。按实际课程修改标题和章节。</p>
+          <h3>第 4 步：让 Codex 制作课程笔记</h3>
+          <p>在电脑上新建课程目录，例如 <code>C:\ai-course-notes</code>，用 Codex 打开该目录，然后发送提示词：</p>
           <pre class="tutorial-code"><code>请为“人工智能应用课程”制作一个可直接静态部署的中文课程笔记网站。
 
 要求：
@@ -822,205 +231,73 @@ git config --global user.email "你的GitHub邮箱或noreply邮箱"</code></pre>
 4. 使用响应式布局，手机和电脑都能阅读；
 5. 不引用不存在的图片，不加入 API Key、真实姓名、邮箱或本机绝对路径；
 6. 写完后检查所有链接和文件路径，并说明如何本地预览。</code></pre>
-          <p>等待 Codex 创建文件。重点阅读它列出的改动，不要直接忽略删除、覆盖文件或安装依赖的操作。推荐形成下面的结构：</p>
+          <p>等待 Codex 创建文件，逐项阅读它列出的改动。推荐形成下面的目录结构：</p>
           <pre class="tutorial-code"><code>ai-course-notes/
 ├── index.html
 ├── styles.css
 ├── notes/
 │   └── course-notes.md
 └── README.md</code></pre>
-          <p>最简单是在文件管理器中双击 <code>index.html</code> 预览。如果电脑已经安装 Python，也可以在项目目录运行 <code>python -m http.server 8000</code>，再访问 <code>http://localhost:8000</code>。</p>
-          <div class="callout insight">
-            <strong>内容检查</strong>
-            <p>AI 生成的笔记可能出现事实、代码或引用错误。发布前要逐章人工核对，并只使用自己有权公开的课程资料。</p>
-          </div>
 
-          <h3>5. 发布前检查隐私与文件</h3>
-          <p>在项目目录打开 PowerShell，查看将提交的文件：</p>
+          <h3>第 5 步：本地预览和内容检查</h3>
+          <ol class="steps">
+            <li>在文件管理器中双击 <code>index.html</code>，检查首页、目录和正文。</li>
+            <li>点击每个链接，确认没有死链。</li>
+            <li>缩小浏览器窗口，检查手机宽度下的布局。</li>
+            <li>人工核对课程内容，AI 生成的笔记可能存在事实、代码或引用错误。</li>
+          </ol>
+          <p>如果电脑安装了 Python，也可以使用本地服务器预览：</p>
+          <pre class="tutorial-code"><code>python -m http.server 8000</code></pre>
+          <p>然后在浏览器访问 <code>http://localhost:8000</code>。</p>
+
+          <h3>第 6 步：发布前检查隐私</h3>
+          <p>在项目目录运行：</p>
           <pre class="tutorial-code"><code>git status</code></pre>
-          <p>检查项目中没有 <code>.env</code>、API Key、私钥、账号密码或私人截图。建议创建 <code>.gitignore</code>，至少排除本地环境文件：</p>
+          <p>检查将提交的文件，确保没有密钥和私人资料。建议创建 <code>.gitignore</code>：</p>
           <pre class="tutorial-code"><code>.env
 *.key
 *.pem
 .DS_Store
 Thumbs.db</code></pre>
-          <p>如果敏感文件已经被 Git 跟踪，只加入 <code>.gitignore</code> 不会删除历史记录；应立即停止推送，撤销敏感信息并更换已经泄露的 Key。</p>
+          <p>如果敏感文件已经被提交，只加入 <code>.gitignore</code> 不能删除历史记录；应立即撤销相关 Key 并清理仓库。</p>
 
-          <h3>6. 提交并推送到 GitHub</h3>
-          <p>在项目目录依次执行：</p>
+          <h3>第 7 步：提交并推送到 GitHub</h3>
           <pre class="tutorial-code"><code>git init
 git add .
 git commit -m "Add AI course notes"
 git branch -M main
 git remote add origin https://github.com/[你的用户名]/ai-course-notes.git
 git push -u origin main</code></pre>
-          <p>如果提示 <code>origin</code> 已存在，可以检查并修正远程地址：</p>
-          <pre class="tutorial-code"><code>git remote -v
-git remote set-url origin https://github.com/[你的用户名]/ai-course-notes.git
-git push -u origin main</code></pre>
-          <p>第一次推送时，Git 可能打开浏览器要求登录 GitHub。完成后回到终端，看到推送成功即可刷新仓库网页确认文件。</p>
+          <p>第一次推送时可能打开浏览器要求登录。GitHub 不接受账号密码直接写入网址，请使用 GitHub Desktop、编辑器的 GitHub 登录或 Git Credential Manager。</p>
 
-          <h3>7. 发布到 GitHub Pages</h3>
+          <h3>第 8 步：开启 GitHub Pages</h3>
           <ol class="steps">
             <li>打开 GitHub 仓库页面。</li>
-            <li>点击 <strong>Settings → Pages</strong>。</li>
-            <li>在 <strong>Build and deployment</strong> 的 <strong>Source</strong> 中选择 <strong>Deploy from a branch</strong>。</li>
-            <li>分支选择 <code>main</code>，目录选择 <code>/ (root)</code>，点击 <strong>Save</strong>。</li>
-            <li>等待 1—3 分钟，刷新页面直到出现访问地址。</li>
+            <li>进入 <strong>Settings → Pages</strong>。</li>
+            <li>在 <strong>Source</strong> 中选择 <strong>Deploy from a branch</strong>。</li>
+            <li>选择 <code>main</code> 分支和 <code>/ (root)</code> 目录，点击 <strong>Save</strong>。</li>
+            <li>等待 1—3 分钟，刷新页面，直到出现公开网址。</li>
           </ol>
           <pre class="tutorial-code"><code>https://[你的用户名].github.io/ai-course-notes/</code></pre>
+          <div class="callout insight">
+            <strong>验收标准</strong>
+            <p>公开网址返回正常页面，目录和正文链接可以点击，手机和电脑都能阅读，仓库中没有密钥或私人信息。</p>
+          </div>
 
-          <h3>8. 以后如何更新</h3>
-          <p>每次修改后提交并推送，GitHub Pages 会自动重新发布：</p>
+          <h3>第 9 步：以后更新课程</h3>
           <pre class="tutorial-code"><code>git add .
 git commit -m "Update AI course notes"
 git push</code></pre>
-
-          <h3>9. 常见问题</h3>
-          <div class="risk-grid">
-            <div><b>页面显示 404</b><p>等待部署完成；确认分支是 <code>main</code>、目录是 <code>/ (root)</code>，入口是根目录的 <code>index.html</code>。</p></div>
-            <div><b>样式或脚本没加载</b><p>检查文件名大小写、相对路径和浏览器控制台错误。</p></div>
-            <div><b>git push 被拒绝</b><p>确认仓库地址、登录账号和该仓库的写入权限。</p></div>
-            <div><b>网站出现私人信息</b><p>立即删除并重新提交；若已公开，同时撤销或更换相关密钥。</p></div>
-          </div>
-          <div class="callout exam">
-            <strong>本课验收</strong>
-            <p>GitHub 账号已验证；公开仓库已创建；Codex 已生成并能本地打开课程笔记；仓库没有密钥和私人信息；文件已推送到 <code>main</code>；GitHub Pages 地址可以在手机和电脑上打开。</p>
-          </div>
-        </section>
-
-        <section id="review" class="chapter review-section">
-          <p class="chapter-kicker">复习</p>
-          <h2>把它们串起来</h2>
-          <div class="review-grid">
-            <div>
-              <h3>18 个关键公式</h3>
-              <ul class="formula-list">
-                <li>理性动作：最大化期望效用</li>
-                <li>Uniform Cost：按 g(n) 扩展</li>
-                <li>A*：f(n) = g(n) + h(n)</li>
-                <li>可容许：h(n) ≤ h*(n)</li>
-                <li>一致：h(n) ≤ c(n,n′) + h(n′)</li>
-                <li>Minimax：MAX 取最大，MIN 取最小</li>
-                <li>Bayes：P(H|E) ∝ P(E|H)P(H)</li>
-                <li>全概率：P(E)=ΣP(E|H)P(H)</li>
-                <li>贝叶斯网络联合分布分解</li>
-                <li>经验风险最小化</li>
-                <li>梯度下降参数更新</li>
-                <li>Precision / Recall / F1</li>
-                <li>偏差—方差权衡</li>
-                <li>前向传播 z=Wx+b</li>
-                <li>链式法则与反向传播</li>
-                <li>交叉熵损失</li>
-                <li>缩放点积注意力</li>
-                <li>自回归语言模型概率分解</li>
-              </ul>
-            </div>
-            <div>
-              <h3>考试答题模板</h3>
-              <ol class="answer-template">
-                <li><b>定义</b>：用一句话说清概念。</li>
-                <li><b>表示</b>：写出状态、变量、数据或概率模型。</li>
-                <li><b>方法</b>：说明算法步骤与关键假设。</li>
-                <li><b>比较</b>：指出复杂度、最优性或适用条件。</li>
-                <li><b>边界</b>：补充失败情况与改进方向。</li>
-              </ol>
-              <div class="exam-note">
-                <b>不要只背名词。</b>
-                <p>考试更常问“为什么”“在什么条件下”“如何选择”。能说明假设，往往比罗列算法名称更重要。</p>
-              </div>
-            </div>
-          </div>
-          <h3>24 道自测题</h3>
-          <p class="quiz-intro">点击问题查看参考答案。</p>
-          <div class="quiz" id="quiz-list">
-            <details><summary>1. AI、ML、DL 的关系是什么？</summary><p>AI 是总领域；ML 是 AI 中从数据改进模型的子领域；DL 是 ML 中使用多层神经网络的子领域。</p></details>
-            <details><summary>2. 理性智能体一定知道最优动作吗？</summary><p>不一定。理性是按可获得信息和计算能力做最佳期望决策，不等于拥有全知能力。</p></details>
-            <details><summary>3. PEAS 分别代表什么？</summary><p>Performance、Environment、Actuators、Sensors。</p></details>
-            <details><summary>4. 部分可观测环境为什么需要记忆？</summary><p>因为当前感知不足以确定环境状态，需要使用历史信息维护信念状态。</p></details>
-            <details><summary>5. BFS 一定最优吗？</summary><p>在每步代价相同且分支因子有限时，BFS 能找到最少动作数的解；状态空间无限时不保证完备。</p></details>
-            <details><summary>6. A* 与 Greedy Best-First 的关键区别？</summary><p>A* 同时考虑已付出代价 g 和剩余估计 h；Greedy 只考虑 h。</p></details>
-            <details><summary>7. 可容许启发式为什么不会高估？</summary><p>它始终是真实剩余代价的下界，因此 A* 不会过早否定真实最优解。</p></details>
-            <details><summary>8. 一致启发式一定可容许吗？</summary><p>在通常满足 h(goal)=0 的条件下，一致性可推出可容许性；反过来不一定成立。</p></details>
-            <details><summary>9. 为什么局部搜索内存占用小？</summary><p>它通常只保存当前状态和少量邻居，不保存完整搜索树。</p></details>
-            <details><summary>10. α-β 剪枝会让 Minimax 找错解吗？</summary><p>不会。它只剪掉已被证明不可能改变父节点选择的子树。</p></details>
-            <details><summary>11. CSP 中 MRV 是什么？</summary><p>Minimum Remaining Values，优先选择合法取值最少的变量。</p></details>
-            <details><summary>12. 命题逻辑与一阶逻辑的主要区别？</summary><p>一阶逻辑加入对象、谓词和量词，可表达“所有”“存在”以及对象间关系。</p></details>
-            <details><summary>13. P(A|B) 与 P(B|A) 相同吗？</summary><p>通常不同。贝叶斯公式正是二者之间的换算关系。</p></details>
-            <details><summary>14. 低先验为什么可能压低阳性后概率？</summary><p>低患病率会产生大量健康人；即使假阳性率不高，其绝对数量也可能超过真阳性。</p></details>
-            <details><summary>15. 条件独立如何帮助贝叶斯网络？</summary><p>它允许联合分布按父节点分解，减少参数数量与推断复杂度。</p></details>
-            <details><summary>16. 训练误差低就说明模型好吗？</summary><p>不一定。模型可能过拟合，必须看独立验证集和测试集上的泛化表现。</p></details>
-            <details><summary>17. 过拟合与欠拟合如何区分？</summary><p>过拟合训练误差低、验证误差高；欠拟合通常两者都高。</p></details>
-            <details><summary>18. 为什么类别不平衡时准确率可能误导？</summary><p>多数类占比很高时，全预测多数类也能获得高准确率，却没有识别少数类的能力。</p></details>
-            <details><summary>19. 没有激活函数的多层线性网络能表达非线性吗？</summary><p>不能。多层线性变换组合仍是线性变换。</p></details>
-            <details><summary>20. 反向传播计算的是什么？</summary><p>损失函数对各层参数的梯度，本质是链式法则的高效组织。</p></details>
-            <details><summary>21. 卷积的权重共享有什么作用？</summary><p>减少参数数量，并让同一特征检测器能识别图像不同位置的模式。</p></details>
-            <details><summary>22. 注意力为什么需要 √d 缩放？</summary><p>防止维度大时点积方差过大，使 softmax 进入饱和区、梯度变小。</p></details>
-            <details><summary>23. 大模型幻觉的本质风险是什么？</summary><p>模型优化目标是生成高概率文本，而不是自动保证事实为真，因此可能生成流畅但虚构的内容。</p></details>
-            <details><summary>24. RAG 为什么不能彻底消除幻觉？</summary><p>检索可能缺失或包含错误资料，模型也可能错误使用证据；仍需引用核验与端到端评估。</p></details>
-          </div>
-          <div class="footer-cta">
-            <div>
-              <p class="eyebrow">NEXT STEP</p>
-              <h3>用问题驱动下一轮复习</h3>
-              <p>每章先回答“它解决什么问题、依赖什么假设、失败时怎么办”，比逐字背定义更有效。</p>
-            </div>
-            <a class="button primary" href="#top">回到顶部 ↑</a>
-          </div>
+          <p>推送后 GitHub Pages 会自动重新构建。如果页面出现 404，检查入口文件是否位于根目录、Pages 是否选择 <code>main</code> 和 <code>/ (root)</code>，以及构建是否完成。</p>
         </section>
       </article>
     </div>
   </main>
 
   <footer class="site-footer">
-    <p>人工智能导论课程笔记 · 使用静态 HTML 构建，可直接发布到 GitHub Pages</p>
+    <p>AI 应用实践 · Codex 两课教程 · 可直接发布到 GitHub Pages</p>
     <p>最后更新：2026-12-09</p>
   </footer>
-
-  <dialog id="note-dialog" class="note-dialog">
-    <form id="note-form" class="note-form">
-      <div class="dialog-heading">
-        <div>
-          <p class="chapter-kicker">个人笔记</p>
-          <h2 id="note-dialog-title">新建笔记</h2>
-        </div>
-        <button id="close-note-dialog" class="dialog-close" type="button" aria-label="关闭笔记编辑器">×</button>
-      </div>
-      <input id="note-id" type="hidden">
-      <label class="form-field">
-        <span>标题</span>
-        <input id="note-title" type="text" maxlength="120" required placeholder="例如：A* 搜索的可容许性">
-      </label>
-      <div class="form-row">
-        <label class="form-field">
-          <span>分类</span>
-          <select id="note-category">
-            <option value="课堂笔记">课堂笔记</option>
-            <option value="概念卡片">概念卡片</option>
-            <option value="例题">例题</option>
-            <option value="复习清单">复习清单</option>
-            <option value="项目想法">项目想法</option>
-            <option value="其他">其他</option>
-          </select>
-        </label>
-        <label class="form-field">
-          <span>标签</span>
-          <input id="note-tags" type="text" maxlength="120" placeholder="用逗号分隔，例如：搜索, A*">
-        </label>
-      </div>
-      <label class="form-field">
-        <span>正文</span>
-        <textarea id="note-content" rows="13" required placeholder="记录概念、推导、例题、疑问或复习重点…&#10;&#10;提示：换行会原样保留。"></textarea>
-      </label>
-      <p class="form-hint">快捷键：<kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>Enter</kbd> 保存</p>
-      <div class="dialog-actions">
-        <button id="delete-note-button" class="button danger-button" type="button" hidden>删除笔记</button>
-        <span class="dialog-spacer"></span>
-        <button id="cancel-note-button" class="button secondary" type="button">取消</button>
-        <button class="button primary" type="submit">保存笔记</button>
-      </div>
-    </form>
-  </dialog>
 
   <script src="app.js"></script>
 </body>
