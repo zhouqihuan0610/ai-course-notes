@@ -8,6 +8,10 @@
 - `styles.css`：页面样式与打印版式
 - `app.js`：笔记编辑、本地保存、搜索、备份和页面交互
 - `notes/artificial-intelligence-course.md`：可编辑、可导出的 Markdown 笔记
+- 实践课一：从配置电脑开始，把 DeepSeek API Key 安全接入 Codex，并验证“你好”回复
+- 实践课二：从注册 GitHub 开始，用 Codex 制作课程笔记并发布到 GitHub Pages
+
+两节实践课同时包含在网页与可下载的 Markdown 笔记中。教程只使用占位符和环境变量名，不包含真实 API Key 或个人配置。
 
 ## 添加自己的笔记
 

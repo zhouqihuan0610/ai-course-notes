@@ -18,6 +18,8 @@
 11. [可信人工智能](#11-可信人工智能)
 12. [公式速查表](#12-公式速查表)
 13. [自测题](#13-自测题)
+14. [实践课一：把 DeepSeek API 接入 Codex](#实践课一把-deepseek-api-接入-codex)
+15. [实践课二：用 Codex 制作并发布课程笔记](#实践课二用-codex-制作并发布课程笔记)
 
 ---
 
@@ -534,6 +536,326 @@ P(x_1,…,x_T) = Π_t P(x_t | x_<t)
 24. RAG 为什么不能彻底消除幻觉？
 
 参考答案见网页版每个问题下方的折叠区域。
+
+---
+
+## 实践课一：把 DeepSeek API 接入 Codex
+
+这一课的目标是完成一次真实的最小验证：在电脑上配置 DeepSeek API Key，让 Codex 使用 DeepSeek 模型，然后发送“你好”并收到回复。
+
+> **隐私提醒**：API Key 相当于账号密码。不要把 Key 发到聊天群、截图、课程仓库或公开网页中；本教程只使用环境变量名 `DEEPSEEK_API_KEY`，配置文件中不出现真实 Key。
+
+### 1. 准备电脑环境
+
+1. 准备一台可以正常上网的 Windows、macOS 或 Linux 电脑。
+2. 安装并登录 Codex。Windows 用户可以打开 PowerShell，输入下面的命令检查是否已经安装：
+
+```powershell
+codex --version
+```
+
+3. 如果提示找不到命令，请访问 Codex 官方安装页面，按当前系统说明完成安装，然后重新打开终端再检查。
+4. 保持网络稳定。第一次安装、登录和调用 API 都需要联网。
+
+### 2. 创建 DeepSeek API Key
+
+1. 打开 [DeepSeek 开放平台](https://platform.deepseek.com/)并登录。
+2. 进入 **API Keys** 页面，创建一个新的 API Key。
+3. 给 Key 起一个容易辨认的名字，例如 `codex-learning`。
+4. 按页面提示复制 Key。它通常只完整显示一次，请立刻保存到密码管理器。
+5. 确认账户中有可用余额，并设置合理的充值或用量上限。
+
+不要使用“测试 Key”或别人的 Key。如果 Key 曾经出现在公开仓库、截图或聊天记录中，应立即删除旧 Key 并创建新 Key。
+
+### 3. Windows：把 Key 保存为用户环境变量
+
+1. 打开 PowerShell。
+2. 把下面的占位符替换成你的真实 Key，然后执行：
+
+```powershell
+[Environment]::SetEnvironmentVariable("DEEPSEEK_API_KEY", "你的DeepSeek_API_Key", "User")
+```
+
+3. 关闭所有 PowerShell 和 Codex 窗口，再重新打开 PowerShell。环境变量需要在新进程中才能生效。
+4. 只检查变量是否存在，不要打印变量内容：
+
+```powershell
+if ($env:DEEPSEEK_API_KEY) { "DeepSeek Key 已加载" } else { "未找到 Key" }
+```
+
+看到“DeepSeek Key 已加载”后再继续。不要把 `echo $env:DEEPSEEK_API_KEY` 的结果截图或粘贴到公开位置。
+
+macOS/Linux 用户可以在当前终端临时设置：
+
+```bash
+export DEEPSEEK_API_KEY="你的DeepSeek_API_Key"
+```
+
+如果要把设置长期保存，请按照你所使用 Shell 的配置文件写法保存，并确保该文件没有同步到公开仓库。
+
+### 4. 配置 Codex 使用 DeepSeek
+
+1. 找到 Codex 配置文件。Windows 通常位于：
+
+```text
+C:\Users\<你的Windows用户名>\.codex\config.toml
+```
+
+macOS/Linux 通常位于：
+
+```text
+~/.codex/config.toml
+```
+
+2. 用文本编辑器打开 `config.toml`。如果文件不存在，可以新建。
+3. 加入下面的配置。请保留已有的其他配置，不要整份覆盖：
+
+```toml
+model = "deepseek-flash"
+model_provider = "deepseek"
+model_reasoning_effort = "high"
+
+[model_providers.deepseek]
+name = "DeepSeek"
+base_url = "https://api.deepseek.com"
+env_key = "DEEPSEEK_API_KEY"
+wire_api = "responses"
+requires_openai_auth = false
+```
+
+配置字段的作用：
+
+| 字段 | 作用 |
+| --- | --- |
+| `model` | 选择 DeepSeek 模型，本教程使用 `deepseek-flash` |
+| `model_provider` | 选择下面定义的 `deepseek` 提供商 |
+| `base_url` | DeepSeek 的 OpenAI 兼容接口地址 |
+| `env_key` | 告诉 Codex 从 `DEEPSEEK_API_KEY` 读取 Key |
+| `wire_api` | 使用 DeepSeek 支持的 Responses 接口格式 |
+| `requires_openai_auth` | 避免 Codex 把 DeepSeek 请求交给 OpenAI 登录流程 |
+
+保存文件后关闭编辑器。配置文件中只应出现变量名 `DEEPSEEK_API_KEY`，不能出现 `sk-...` 形式的真实 Key。
+
+### 5. 给 AI 发送“你好”
+
+1. 重新打开 PowerShell。
+2. 进入一个普通学习目录，例如：
+
+```powershell
+mkdir C:\ai-practice
+cd C:\ai-practice
+```
+
+3. 启动 Codex 并发送测试消息：
+
+```powershell
+codex -m deepseek-flash "你好"
+```
+
+4. 如果看到类似“你好！有什么可以帮你？”的回复，就说明配置成功。
+5. 也可以进入交互模式后直接输入 `你好`。退出交互模式时使用 `/quit` 或当前版本界面提示的退出命令。
+
+### 6. 出现问题时这样排查
+
+| 现象 | 优先检查 |
+| --- | --- |
+| 提示找不到 Key 或鉴权失败 | 环境变量是否在**新开的终端**中生效；Key 是否有多余空格 |
+| `401` 或 `403` | Key 是否有效、是否被删除、账户是否有余额 |
+| `404` | `base_url`、模型名和 `wire_api` 是否与示例一致 |
+| Codex 仍要求 OpenAI 登录 | `model_provider = "deepseek"` 与 `requires_openai_auth = false` 是否已保存 |
+| 连接超时 | 网络、代理或防火墙是否允许访问 `api.deepseek.com` |
+| 回答到一半停止 | 检查余额、速率限制和网络；查看错误信息时先遮住任何敏感内容 |
+
+可以运行 Codex 的网络诊断，并根据提示逐项处理：
+
+```powershell
+codex doctor --network-only
+```
+
+### 7. 本课验收
+
+- [ ] PowerShell 中的环境变量已加载，但没有公开显示 Key 内容。
+- [ ] `config.toml` 使用 `env_key`，没有写入真实 Key。
+- [ ] Codex 已选择 `deepseek` 提供商和 `deepseek-flash` 模型。
+- [ ] 输入“你好”后，AI 返回了正常中文回复。
+
+---
+
+## 实践课二：用 Codex 制作并发布课程笔记
+
+这一课从零完成三个结果：创建 GitHub 账号、用 Codex 生成一份课程笔记网页、把网页发布到 GitHub Pages。
+
+> **隐私提醒**：公开仓库中的内容任何人都能看到。提交前检查是否包含 API Key、真实姓名、邮箱、学号、电脑路径、私人截图或未授权的课程资料。
+
+### 1. 创建 GitHub 账号
+
+1. 打开 [GitHub 注册页面](https://github.com/signup)。
+2. 填写邮箱、密码和用户名。用户名会出现在公开主页和网址中，不要使用敏感个人信息。
+3. 按邮件提示完成验证。
+4. 登录后，在账号设置中开启双重验证（2FA）。
+5. 如果想隐藏真实邮箱，在 GitHub 的邮箱设置中使用 GitHub 提供的 `noreply` 地址配置 Git 提交信息。
+
+### 2. 安装 Git 并完成基础配置
+
+1. 从 [Git 官方下载页面](https://git-scm.com/downloads)安装 Git。
+2. 重新打开 PowerShell，验证安装：
+
+```powershell
+git --version
+```
+
+3. 设置提交者名称和邮箱。下面两项都要替换成你自己的信息：
+
+```powershell
+git config --global user.name "你的名称"
+git config --global user.email "你的GitHub邮箱或noreply邮箱"
+```
+
+4. 检查配置是否写入：
+
+```powershell
+git config --global --list
+```
+
+只在自己可信的电脑上保存 Git 登录凭据。发布时优先使用 GitHub Desktop、编辑器的 GitHub 登录或 Git Credential Manager，不要把账号密码直接写进网址。
+
+### 3. 在 GitHub 创建课程仓库
+
+1. 登录 GitHub，点击右上角 **+**，选择 **New repository**。
+2. 仓库名填写 `ai-course-notes`。
+3. 选择 **Public**，这样免费账号也可以直接使用 GitHub Pages。
+4. 可以勾选 **Add a README file**。
+5. 点击 **Create repository**。
+6. 记下仓库地址：
+
+```text
+https://github.com/<你的用户名>/ai-course-notes.git
+```
+
+### 4. 用 Codex 生成课程笔记
+
+1. 在电脑上建立课程目录，例如 `C:\ai-course-notes`，并用 Codex 打开这个目录。
+2. 把下面的提示词发给 Codex。按课程内容修改标题和章节：
+
+```text
+请为“人工智能应用课程”制作一个可直接静态部署的中文课程笔记网站。
+
+要求：
+1. 创建 index.html、styles.css、notes/course-notes.md 和 README.md；
+2. 首页包含课程标题、简介、章节目录、正文和复习区；
+3. 正文至少包含智能体、搜索、机器学习、大语言模型和实践项目；
+4. 使用响应式布局，手机和电脑都能阅读；
+5. 不引用不存在的图片，不加入 API Key、真实姓名、邮箱或本机绝对路径；
+6. 写完后检查所有链接和文件路径，并说明如何本地预览。
+```
+
+3. 等待 Codex 创建文件。重点阅读它列出的改动，不要直接忽略删除、覆盖或安装依赖的操作。
+4. 推荐形成下面的目录结构：
+
+```text
+ai-course-notes/
+├── index.html
+├── styles.css
+├── notes/
+│   └── course-notes.md
+└── README.md
+```
+
+5. 本地预览：
+
+   - 最简单的方法是在文件管理器中双击 `index.html`。
+   - 如果电脑已安装 Python，也可以在项目目录运行 `python -m http.server 8000`，然后访问 `http://localhost:8000`。
+
+6. 逐章核对事实、代码和引用。AI 生成的笔记可能出现错误，发布前必须人工检查。
+
+### 5. 发布前检查隐私与文件
+
+1. 在项目目录打开 PowerShell，查看将提交的文件：
+
+```powershell
+git status
+```
+
+2. 检查项目中没有 `.env`、API Key、私钥、账号密码或私人截图。
+3. 建议创建 `.gitignore`，至少排除本地环境文件：
+
+```text
+.env
+*.key
+*.pem
+.DS_Store
+Thumbs.db
+```
+
+4. 如果敏感文件已经被 Git 跟踪，只加入 `.gitignore` 不会删除历史记录；应立即停止推送，先撤销敏感信息并更换已泄露的 Key。
+
+### 6. 把笔记提交到 GitHub
+
+在项目目录依次执行：
+
+```powershell
+git init
+git add .
+git commit -m "Add AI course notes"
+git branch -M main
+git remote add origin https://github.com/<你的用户名>/ai-course-notes.git
+git push -u origin main
+```
+
+如果 `git remote add` 提示 `origin` 已存在，使用下面的命令检查并修正远程地址：
+
+```powershell
+git remote -v
+git remote set-url origin https://github.com/<你的用户名>/ai-course-notes.git
+git push -u origin main
+```
+
+第一次推送时，Git 可能打开浏览器要求登录 GitHub。完成后回到终端，看到推送成功即可刷新仓库网页确认文件。
+
+### 7. 开启 GitHub Pages
+
+1. 打开 GitHub 仓库页面。
+2. 点击 **Settings → Pages**。
+3. 在 **Build and deployment** 的 **Source** 中选择 **Deploy from a branch**。
+4. 分支选择 `main`，目录选择 `/ (root)`，点击 **Save**。
+5. 等待 1—3 分钟，刷新 Pages 页面，直到出现访问地址。
+
+本站的访问地址格式为：
+
+```text
+https://<你的用户名>.github.io/ai-course-notes/
+```
+
+### 8. 以后如何更新笔记
+
+每次修改后重复三步：
+
+```powershell
+git add .
+git commit -m "Update AI course notes"
+git push
+```
+
+推送后等待 GitHub Pages 自动重新发布。更新完成前不要关闭终端；如果失败，先阅读错误信息，再检查网络、登录状态和远程仓库权限。
+
+### 9. 常见问题
+
+| 现象 | 处理方法 |
+| --- | --- |
+| 页面显示 `404` | 等部署完成；确认 Pages 分支是 `main`、目录是 `/ (root)`，入口文件是根目录的 `index.html` |
+| 样式或脚本没有加载 | 检查文件名大小写、相对路径和浏览器控制台错误 |
+| `git push` 被拒绝 | 确认仓库地址、登录账号和该仓库的写入权限 |
+| 文件里有 `_` 开头目录但 Pages 不识别 | 在仓库根目录添加空文件 `.nojekyll` 后重新推送 |
+| 网站出现私人信息 | 立即删除内容并重新提交；若已公开，同时撤销或更换相关密钥 |
+
+### 10. 本课验收
+
+- [ ] GitHub 账号已创建并通过邮箱验证。
+- [ ] 公开仓库 `ai-course-notes` 已创建。
+- [ ] Codex 已生成可本地打开的课程笔记网页。
+- [ ] 已检查仓库中没有密钥和私人信息。
+- [ ] 文件已推送到 `main` 分支。
+- [ ] GitHub Pages 已生成可访问网址，手机和电脑都能打开。
 
 ---
 
