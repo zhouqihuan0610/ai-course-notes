@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="两节 Codex 实践课：接入 DeepSeek API，以及用 Codex 制作课程笔记并发布到 GitHub Pages。">
+  <meta name="description" content="四节 Codex 实践课：接入 DeepSeek API、发布课程笔记、从 SkillHub 下载并安装 Skill，以及用 AI 创建自己的 Skill。">
   <meta name="theme-color" content="#0e7490">
-  <title>AI 应用实践 · Codex 两课教程</title>
+  <title>AI 应用实践 · Codex 四课教程</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -16,7 +16,7 @@
       <span class="brand-mark">AI</span>
       <span>
         <strong>AI 应用实践</strong>
-        <small>Codex 两课教程</small>
+        <small>Codex 四课教程</small>
       </span>
     </a>
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">
@@ -25,6 +25,8 @@
     <nav id="site-nav" class="site-nav" aria-label="课程导航">
       <a href="#deepseek">接入 DeepSeek</a>
       <a href="#github-pages">发布课程笔记</a>
+      <a href="#skillhub-download">SkillHub 下载</a>
+      <a href="#ai-create-skill">AI 创建 Skill</a>
     </nav>
   </header>
 
@@ -36,23 +38,23 @@
     <section id="top" class="hero">
       <div class="hero-copy">
         <p class="eyebrow">AI PRACTICE · CODEX</p>
-        <h1>两节课，完成从<br><span>API 接入到网页发布</span></h1>
+        <h1>四节实践课，从<br><span>API 接入到 Skill 创作</span></h1>
         <p class="hero-intro">
-          保留最实用的两条实践路线：先让 Codex 使用 DeepSeek 模型完成第一次对话，
-          再用 Codex 制作课程笔记并发布到 GitHub Pages。每一步都从电脑基础配置开始。
+          四条由浅入深的实践路线：接入 DeepSeek、发布课程笔记、从 SkillHub 查找并安装 Skill，
+          再用 AI 创建、测试自己的专属 Skill。每一步都从电脑基础配置和验收方法开始。
         </p>
         <div class="hero-actions">
           <a class="button primary" href="#deepseek">从第一课开始</a>
-          <a class="button secondary" href="notes/codex-practical-course.md" download>下载两课 Markdown</a>
+          <a class="button secondary" href="notes/codex-practical-course.md" download>下载四课 Markdown</a>
         </div>
         <dl class="hero-stats" aria-label="课程概览">
-          <div><dt>2</dt><dd>实践课程</dd></div>
-          <div><dt>2</dt><dd>完整项目</dd></div>
-          <div><dt>1</dt><dd>发布流程</dd></div>
+          <div><dt>4</dt><dd>实践课程</dd></div>
+          <div><dt>4</dt><dd>可验收成果</dd></div>
+          <div><dt>2</dt><dd>AI 实践平台</dd></div>
         </dl>
       </div>
       <div class="hero-visual" aria-hidden="true">
-        <svg viewBox="0 0 460 460" role="img" aria-label="DeepSeek API、Codex、课程笔记与 GitHub Pages">
+        <svg viewBox="0 0 460 460" role="img" aria-label="DeepSeek API、Codex、SkillHub、AI Skill 与 GitHub Pages">
           <defs>
             <radialGradient id="ring-fill">
               <stop offset="0" stop-color="#fffdf8" stop-opacity=".98"/>
@@ -80,9 +82,9 @@
           </g>
           <g fill="#132a32" font-family="'Microsoft YaHei', sans-serif" font-size="16" font-weight="700" text-anchor="middle">
             <text x="230" y="61">DeepSeek API</text>
-            <text x="380" y="237">课程笔记</text>
+            <text x="380" y="237">AI Skill</text>
             <text x="230" y="409">GitHub Pages</text>
-            <text x="80" y="237">发布上线</text>
+            <text x="80" y="237">SkillHub</text>
           </g>
         </svg>
       </div>
@@ -90,14 +92,16 @@
 
     <div class="page-grid">
       <aside class="toc" aria-label="页内目录">
-        <p class="toc-title">两课目录</p>
+        <p class="toc-title">四课目录</p>
         <ol>
           <li><a href="#deepseek">接入 DeepSeek API</a></li>
           <li><a href="#github-pages">发布课程笔记</a></li>
+          <li><a href="#skillhub-download">用 SkillHub 安装 Skill</a></li>
+          <li><a href="#ai-create-skill">让 AI 创建 Skill</a></li>
         </ol>
         <div class="callout insight">
           <strong>建议顺序</strong>
-          <p>先完成第一课，确认 API 和 Codex 可以正常工作，再进入第二课制作并发布网页。</p>
+          <p>先确认 Codex 能正常工作，再完成网页发布、Skill 安装与创建。第三、四课可以连续完成，形成“下载复用 → 自己创作”的闭环。</p>
         </div>
       </aside>
 
@@ -290,13 +294,254 @@ git commit -m "Update AI course notes"
 git push</code></pre>
           <p>推送后 GitHub Pages 会自动重新构建。如果页面出现 404，检查入口文件是否位于根目录、Pages 是否选择 <code>main</code> 和 <code>/ (root)</code>，以及构建是否完成。</p>
         </section>
+
+        <section id="skillhub-download" class="chapter tutorial-chapter">
+          <p class="chapter-kicker">实践课 03 · SkillHub × Codex</p>
+          <h2>找到合适的 Skill，并把它装进 Codex</h2>
+          <p>
+            <strong>Skill</strong> 是给 AI 使用的一套可复用工作说明，核心通常是包含流程、约束和验收标准的
+            <code>SKILL.md</code>。本课使用中文界面、国内访问更快的
+            <a href="https://skillhub.cn/" target="_blank" rel="noopener noreferrer">SkillHub</a>，
+            完成“搜索评估 → 自动安装或下载 Zip → 在 Codex 中验收”。
+          </p>
+          <div class="callout exam">
+            <strong>下载前先做安全判断</strong>
+            <p>
+              下载量高不等于绝对安全。安装前检查发布者、版本、更新日期、所需 API Key 和权限，并打开
+              <code>SKILL.md</code>、<code>scripts</code>、<code>references</code> 查看实际内容。
+              不运行来源不明或需要敏感权限的脚本，也不要把 API Key、密码写进 Skill 文件夹。
+            </p>
+          </div>
+
+          <h3>第 1 步：在 SkillHub 找到目标 Skill</h3>
+          <ol class="steps">
+            <li>打开 <a href="https://skillhub.cn/" target="_blank" rel="noopener noreferrer">https://skillhub.cn/</a>，点击顶部“全部技能”。</li>
+            <li>输入需求关键词，例如“浏览器自动化”“PDF 文字提取”或“会议纪要”，也可以按分类和下载量筛选。</li>
+            <li>打开详情页，先看它解决什么问题、示例效果、版本号、发布者和更新记录，再决定是否安装。</li>
+            <li>记录页面显示的完整坐标，例如 <code>@tencent-adm/browserskill</code>；其中 <code>browserskill</code> 是 slug，<code>tencent-adm</code> 是命名空间。</li>
+          </ol>
+          <div class="tutorial-fields">
+            <div><b>发布者与来源</b><p>优先选择认证企业或可信作者；社区作品要额外检查源码和权限。</p></div>
+            <div><b>版本与更新</b><p>记录当前版本号。以后升级后若行为变化，可以回退到旧版本。</p></div>
+            <div><b>依赖与 API Key</b><p>确认是否需要额外账号、付费服务、网络权限或环境变量。</p></div>
+            <div><b>文件内容</b><p>确认是否包含脚本、可执行程序、外部下载地址或会修改本机文件的流程。</p></div>
+          </div>
+
+          <h3>第 2 步：方法一——把安装提示词发给 Codex</h3>
+          <p>
+            SkillHub 详情页提供“通过对话安装”。点击复制后，会得到类似下面的提示词。
+            把示例中的坐标换成你选中的 Skill，再发送给已经打开的 Codex：
+          </p>
+          <pre class="tutorial-code"><code>请根据 https://skillhub.cn/install/skillhub.md，安装 @tencent-adm/browserskill。</code></pre>
+          <p>
+            Codex 会读取 SkillHub 的安装说明，检查并安装 <code>skillhub</code> 命令行工具，
+            再把技能放到 Codex 能识别的目录。执行时请阅读 Codex 请求确认的命令和改动，不要跳过异常权限提示。
+          </p>
+          <div class="callout insight">
+            <strong>装到哪里</strong>
+            <p>
+              Codex 全局 Skill 目录通常是 <code>C:\Users\&lt;你的用户名&gt;\.codex\skills\</code>
+              （macOS/Linux 为 <code>~/.codex/skills/</code>）。只在当前项目使用的 Skill 也可以放在项目下的
+              <code>.agents/skills/</code>。
+            </p>
+          </div>
+
+          <h3>第 3 步：方法二——下载 Zip 包手动安装</h3>
+          <ol class="steps">
+            <li>在 Skill 详情页点击“下载 Zip 包”或“下载 Zip 包安装”，等待浏览器下载完成。</li>
+            <li>解压后找到根目录直接包含 <code>SKILL.md</code> 的那一层文件夹；不要保留多余的压缩包。</li>
+            <li>把整个 Skill 文件夹复制到 <code>C:\Users\&lt;你的用户名&gt;\.codex\skills\</code>，并让文件夹名与 Skill 名一致。</li>
+            <li>如果 Skill 带有 <code>references</code>、<code>scripts</code> 或 <code>assets</code>，必须与 <code>SKILL.md</code> 一起复制，不能只复制说明文件。</li>
+          </ol>
+          <p>安装后的目录关系应类似这样：</p>
+          <pre class="tutorial-code"><code>C:\Users\&lt;你的用户名&gt;\.codex\skills\
+└── browserskill\
+    ├── SKILL.md
+    ├── references\
+    └── scripts\</code></pre>
+          <p>在 Windows PowerShell 中检查 Skill 文件是否位于正确位置：</p>
+          <pre class="tutorial-code"><code>Get-ChildItem "$HOME\.codex\skills" -Recurse -Filter SKILL.md | Select-Object FullName</code></pre>
+
+          <h3>第 4 步：重启 Codex 并验收</h3>
+          <ol class="steps">
+            <li>完全关闭并重新打开 Codex，让它重新扫描 Skill 目录。</li>
+            <li>先发送只读检查请求：“请列出你当前已安装的 Skill，并说明 <code>@tencent-adm/browserskill</code> 是否已加载，不要修改任何文件。”</li>
+            <li>再发送一个符合该 Skill 说明的小任务，检查它是否按 <code>SKILL.md</code> 的流程工作。</li>
+            <li>如果 Skill 需要 API Key，只为它配置对应的环境变量，不要把真实值写进公开仓库或截图。</li>
+          </ol>
+          <div class="callout insight">
+            <strong>验收标准</strong>
+            <p>
+              <code>SKILL.md</code> 位于该 Skill 文件夹的第一层，Codex 重启后能识别 Skill 名称，
+              并且用一条真实小任务完成了预期流程；同时没有要求你提供与用途无关的账号、密钥或文件权限。
+            </p>
+          </div>
+
+          <h3>第 5 步：常见问题</h3>
+          <div class="risk-grid">
+            <div><b>Codex 识别不到 Skill</b><p>常见原因是多套了一层文件夹，或把 <code>SKILL.md</code> 放错目录。确认为 <code>skills\技能名\SKILL.md</code> 后重启。</p></div>
+            <div><b>网页提示“通过对话安装”</b><p>复制页面给出的完整提示词，让 Codex 读取官方安装说明；不要自己猜测或拼接下载脚本。</p></div>
+            <div><b>Zip 解压后有很多文件</b><p>找到包含 <code>SKILL.md</code> 的根文件夹，把整层内容一起移动，保持相对路径不变。</p></div>
+            <div><b>Skill 要求 API Key</b><p>按 Skill 说明创建专用 Key，并用环境变量保存；不要把 Key 写进 <code>SKILL.md</code> 或公开仓库。</p></div>
+            <div><b>脚本运行失败</b><p>检查 Windows/macOS 差异、缺少的依赖、网络权限和脚本输出了什么错误，不要盲目绕过安全警告。</p></div>
+            <div><b>需要更新或删除</b><p>先备份自己的配置。更新时替换整个 Skill 文件夹，删除时移除对应 Skill 文件夹后重启 Codex。</p></div>
+          </div>
+        </section>
+
+        <section id="ai-create-skill" class="chapter tutorial-chapter">
+          <p class="chapter-kicker">实践课 04 · AI 辅助 Skill 创作</p>
+          <h2>把一个重复任务，做成自己的专属 Skill</h2>
+          <p>
+            用 AI 创建 Skill，不是写一段很长的提示词，而是把一个可复用任务整理成
+            <strong>结构清楚、触发准确、可以测试和迭代</strong>的技能包。本课让 Codex 充当“Skill 工程师”，
+            你负责说明真实需求、提供样例并验收结果。
+          </p>
+          <div class="callout exam">
+            <strong>先保护隐私</strong>
+            <p>
+              发给 AI 的样例和最终写入 Skill 的内容都不能包含真实 API Key、密码、身份证号、学号、私人邮箱、
+              未授权录音或他人隐私。涉及本地文件时，先脱敏，再让 AI 生成和测试。
+            </p>
+          </div>
+
+          <h3>第 1 步：选一个窄而重复的任务</h3>
+          <p>
+            第一次制作 Skill 时，不要做“帮我处理所有事情”的大而全助手。选一个每周重复、输入和输出都比较稳定的任务，
+            例如“把课堂转写稿整理成课程纪要、待办清单和复习题”。先用四句话写清需求：
+          </p>
+          <div class="tutorial-fields">
+            <div><b>触发场景</b><p>用户说“整理课堂纪要”“复盘这节课”时使用；普通聊天不自动触发。</p></div>
+            <div><b>输入材料</b><p>课堂转写稿、手写笔记转录、老师布置的任务清单。</p></div>
+            <div><b>期望输出</b><p>课程要点、待办事项、复习题和缺失信息清单。</p></div>
+            <div><b>明确边界</b><p>不编造日期、作业要求或老师原话；缺失内容统一标记为“[待补充]”。</p></div>
+          </div>
+
+          <h3>第 2 步：把需求交给 Codex 创建</h3>
+          <p>打开 Codex，把下面提示词中的名称、位置和任务改成自己的内容后发送：</p>
+          <pre class="tutorial-code"><code>请按照 Skill Creator 的规范，帮我创建一个可被 Codex 自动发现的 Skill。
+
+Skill 名称：class-note-digest
+保存位置：C:\Users\&lt;你的用户名&gt;\.codex\skills\class-note-digest
+使用场景：把课堂录音转写稿或课堂笔记整理成“课程纪要 + 待办清单 + 复习题”。
+输入：课堂转写稿、手写笔记转录或任务要求。
+输出：结构化纪要、待办事项、复习题、缺失信息清单。
+边界：不编造信息；缺失内容标记为“[待补充]”；不处理与课堂复盘无关的任务。
+
+要求：
+1. 创建必需的 SKILL.md；只有流程确实需要时才增加 references、scripts 或 assets，不创建 README。
+2. SKILL.md 使用合法 YAML frontmatter，包含 name 和 description；name 只用小写字母和连字符，description 说明能力与适用时机。
+3. 正文写清工作步骤、输出格式、缺失信息处理和完成前检查，不要堆砌泛泛而谈的提示词。
+4. 不写入 API Key、真实姓名、邮箱、学号或本机绝对路径。
+5. 创建后检查目录和文件，并用一段虚构的 200 字课堂记录做一次测试，展示实际输出。
+6. 先汇报文件清单、测试结果和需要我确认的问题，不要安装外部软件或执行来源不明的脚本。</code></pre>
+
+          <h3>第 3 步：检查生成的目录和 SKILL.md</h3>
+          <p>一个简单 Skill 可以只有一个文件；功能较复杂时，再按需要增加目录：</p>
+          <div class="tutorial-fields">
+            <div><b>SKILL.md</b><p>必需。保存名称、触发条件、核心步骤、输出要求和质量检查。</p></div>
+            <div><b>references/</b><p>可选。存放只在特定场景读取的模板、规范或长说明。</p></div>
+            <div><b>scripts/</b><p>可选。把重复、确定性的转换写成可执行脚本。</p></div>
+            <div><b>assets/</b><p>可选。存放模板、字体、图标等会用于最终输出的素材。</p></div>
+          </div>
+          <p>Codex 可以自动使用时，<code>SKILL.md</code> 至少需要下面两个 frontmatter 字段：</p>
+          <pre class="tutorial-code"><code>---
+name: class-note-digest
+description: 将课堂转写稿或课堂笔记整理成课程纪要、待办清单和复习题。用户要求复盘课程、整理作业要求或生成复习材料时使用；不用于把普通问答自动改写为纪要。
+---
+
+# 课堂纪要整理
+
+## 工作流程
+1. 通读输入，区分老师原话、课堂讨论和记录者备注。
+2. 提炼课程主题与关键结论。
+3. 单列作业、截止日期和准备材料等行动项。
+4. 生成覆盖重点且不重复的复习题。
+5. 把无法从原文确认的信息标为“[待补充]”。
+
+## 输出结构
+- 课程概览
+- 核心要点
+- 待办事项
+- 复习题
+- 缺失信息
+
+## 完成前检查
+- 不添加原文没有的事实、日期或要求。
+- 每个待办事项都有明确动作。
+- 复习题覆盖本课重点，不照抄原句充数。</code></pre>
+          <div class="callout insight">
+            <strong>为什么不用写很长</strong>
+            <p>
+              <code>SKILL.md</code> 只在技能被使用时加载。把共同目标、核心流程和边界写清楚，
+              把长篇资料放到 <code>references/</code>，比把所有内容塞进一个文件更容易维护。
+            </p>
+          </div>
+
+          <h3>第 4 步：用真实样例测试</h3>
+          <p>先显式调用 Skill，便于确认它本身是否正常：</p>
+          <pre class="tutorial-code"><code>请使用 $class-note-digest 整理下面这段虚构课堂记录，完成后列出缺失信息：
+
+今天介绍了机器学习的基本概念：监督学习使用带标签数据，无监督学习寻找数据内部结构，
+强化学习通过反馈调整行为。老师要求每组下周五前提交一页案例分析，并准备三分钟展示。
+还说下次课会复习模型训练流程，但具体时间没有写在记录里。</code></pre>
+          <p>至少测试三种情况，而不是只看一次“看起来不错”的结果：</p>
+          <ol class="steps">
+            <li><strong>正常输入：</strong>内容完整，检查纪要、待办和复习题是否齐全。</li>
+            <li><strong>缺信息输入：</strong>故意删掉日期，确认它标记“[待补充]”，没有自行编造。</li>
+            <li><strong>不相关输入：</strong>询问天气或写代码，确认 Skill 的触发边界不会误伤其他任务。</li>
+          </ol>
+
+          <h3>第 5 步：根据失败样例做小步迭代</h3>
+          <p>发现具体问题后，再把修正要求交给 Codex。不要笼统地说“效果不好”，而要给出可验证的失败样例：</p>
+          <pre class="tutorial-code"><code>请修改 class-note-digest。
+失败样例：输入里没有截止日期，但输出把待办写成“下周五提交”。
+要求：任何无法从输入确认的日期、责任人或提交格式都必须标记“[待补充]”；
+在“完成前检查”中增加这一条。只修改相关部分，并把这次虚构样例加入测试。</code></pre>
+          <p>
+            如果每次都靠口头补充同样的规则，就把规则前移进 <code>SKILL.md</code>；
+            如果只是某一类报告需要很长的格式说明，就把格式移到 <code>references/</code> 并在主文件中注明何时读取。
+          </p>
+
+          <h3>第 6 步：可选——发布到 SkillHub</h3>
+          <p>
+            想分享给其他人时，可以使用 SkillHub 网页的“发布 Skill”，或在完成手机号登录和实名认证后，
+            使用 SkillHub CLI / Agent 发布。发布前先在 <code>SKILL.md</code> frontmatter 中补充 SkillHub 要求的信息：
+          </p>
+          <pre class="tutorial-code"><code>slug: zhouqihuan0610-class-note-digest
+displayName: 课堂纪要整理
+version: 1.0.0
+summary: 将课堂转写稿整理为纪要、待办、复习题和缺失信息清单。
+license: MIT</code></pre>
+          <p>
+            <code>slug</code> 必须全网唯一，建议带上你的账号名；<code>version</code> 使用 <code>1.0.0</code>
+            这样的语义化版本号。先做本地预检，再正式发布：
+          </p>
+          <pre class="tutorial-code"><code>skillhub publish &lt;Skill文件夹&gt; --dry-run
+skillhub publish &lt;Skill文件夹&gt; --changelog "首次发布"</code></pre>
+          <p>
+            也可以把下面指令交给已接入 SkillHub 的 Codex：
+            <code>根据 https://skillhub.cn/ai/release.md 把 &lt;Skill文件夹&gt; 发布到 SkillHub。</code>
+            它会按官方规范检查 frontmatter、登录状态和发布参数。发布状态显示
+            <code>pending_review</code> 时，需要等待平台审核；不要在提示词或截图里暴露 Token。
+          </p>
+
+          <h3>第 7 步：常见问题</h3>
+          <div class="risk-grid">
+            <div><b>Codex 没有发现新 Skill</b><p>检查目录是否为 <code>skills\技能名\SKILL.md</code>、名称为小写连字符格式，并重启 Codex。</p></div>
+            <div><b>无关任务也触发</b><p>把 <code>description</code> 收窄为“做什么、何时使用、何时不用”，不要把能力写得大而全。</p></div>
+            <div><b>输出格式每次都变</b><p>在正文给出固定输出结构和完成前检查；需要确定性处理时再增加脚本。</p></div>
+            <div><b>重复犯同一个错误</b><p>保留最小失败样例，要求 AI 只修改对应规则并重新测试，不要不断堆积无关限制。</p></div>
+            <div><b>发布时 slug 冲突</b><p>SkillHub 返回 409 时，把 <code>slug</code> 改成带账号前缀的全局唯一名称。</p></div>
+            <div><b>发布提示未实名或 401</b><p>先在 SkillHub 完成实名认证；401 通常表示 Token 无效，应撤销旧 Token 后重新创建。</p></div>
+          </div>
+        </section>
       </article>
     </div>
   </main>
 
   <footer class="site-footer">
-    <p>AI 应用实践 · Codex 两课教程 · 可直接发布到 GitHub Pages</p>
-    <p>最后更新：2026-12-09</p>
+    <p>AI 应用实践 · Codex 四课教程 · 可直接发布到 GitHub Pages</p>
+    <p>最后更新：2026-12-14</p>
   </footer>
 
   <script src="app.js"></script>
